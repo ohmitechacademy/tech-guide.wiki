@@ -15,6 +15,60 @@ JavaScript・TypeScript のページには **「Python で言うと…」** ボ�
 
 ---
 
+## ゴール別おすすめルート
+
+全部読まなくて OK です。まず自分のゴールに合ったルートから始めましょう。
+
+---
+
+### ルート A｜ota_hp のサイトを更新・管理したい
+**所要ページ数：11 ページ**
+
+| # | ページ | 優先度 |
+|---|--------|--------|
+| STEP 1 | [ターミナル](ターミナル) | 必須 |
+| STEP 2 | [環境構築](環境構築) | 必須 |
+| STEP 4 | [Git](Git) | 必須 |
+| STEP 5 | [GitHub](GitHub) | 必須 |
+| STEP 8 | [HTML / CSS](HTML-CSS) | 必須 |
+| STEP 9 | [Markdown](Markdown) | 必須 |
+| STEP 12 | [npm / Node.js](npm) | 必須 |
+| STEP 13 | [Astro](Astro) | 必須 |
+| STEP 14 | [Docker](Docker) | 必須 |
+| STEP 15 | [Cloudflare](Cloudflare) | 必須 |
+| STEP 3 | [Linux 基礎](Linux基礎) | 余裕があれば |
+
+> **スキップしていいページ：** STEP 6・7・10・11・16・17〜22 は後から必要になったときに読む
+
+---
+
+### ルート B｜ML モデルを Web に公開したい（DS 学生メイン）
+**所要ページ数：10 ページ**
+
+| # | ページ | 優先度 |
+|---|--------|--------|
+| STEP 1 | [ターミナル](ターミナル) | 必須 |
+| STEP 2 | [環境構築](環境構築) | 必須 |
+| STEP 4 | [Git](Git) | 必須 |
+| STEP 5 | [GitHub](GitHub) | 必須 |
+| STEP 6 | [ネットワーク基礎](ネットワーク基礎) | 必須 |
+| STEP 14 | [Docker](Docker) | 必須 |
+| STEP 17 | [Python 基礎](Python) | 必須 |
+| STEP 19 | [Streamlit](Streamlit) | まずここで動かす |
+| STEP 20 | [Python × Web API（FastAPI）](FastAPI) | 必須 |
+| STEP 21 | [機械学習モデルのデプロイ](MLデプロイ) | 必須 |
+
+> **推奨の進め方：** Streamlit で素早くデモを作り、公開が必要になったら FastAPI → Docker → デプロイの順に進む
+
+---
+
+### ルート C｜Web・インフラを体系的に理解したい
+**STEP 1 → 22 を順番に読む（全 22 ページ）**
+
+コース 1 から順番に読み進めることで、インフラ → Web → DS×Web の全体像が繋がります。
+
+---
+
 ## コース一覧
 
 ### コース 1｜開発環境を整える
