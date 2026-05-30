@@ -2,7 +2,7 @@
 
 ## Streamlit とは
 
-**Python スクリプトだけでインタラクティブな Web アプリを作れるライブラリ**です。
+**Python スクリプトだけでインタラクティブな Web アプリを作れるライブラリ** です。
 
 HTML・CSS・JavaScript を書かずに、pandas のデータや scikit-learn の予測結果をそのままブラウザで可視化できます。データサイエンティストが分析結果を素早くデモとして共有するのに最適です。
 
@@ -203,7 +203,7 @@ with st.expander("詳細情報を見る"):
 
 ## デプロイ（Streamlit Community Cloud）
 
-Streamlit が提供する**無料のホスティングサービス**です。GitHub と連携するだけでデプロイできます。
+Streamlit が提供する **無料のホスティングサービス** です。GitHub と連携するだけでデプロイできます。
 
 ### 手順
 

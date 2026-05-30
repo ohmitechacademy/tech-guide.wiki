@@ -8,8 +8,8 @@
 
 このガイドは **滋賀大学データサイエンス学部の学生** を主な対象としています。  
 
-- **コース 1〜4**：Web・インフラの知識をゼロから積み上げます（Python・DB 知識は問いません）
-- **コース 5**：Python・pandas・scikit-learn の知識を Web 開発に繋げます
+- **コース 1〜4** ：Web・インフラの知識をゼロから積み上げます（Python・DB 知識は問いません）
+- **コース 5** ：Python・pandas・scikit-learn の知識を Web 開発に繋げます
 
 JavaScript・TypeScript のページには **「Python で言うと…」** ボックスを設けており、既存の Python 知識から類推しながら読めるようにしています。
 

@@ -2,7 +2,7 @@
 
 ## デプロイとは（ML文脈で）
 
-**訓練したモデルを、他のシステムやユーザーが使えるサービスとして公開すること**です。
+**訓練したモデルを、他のシステムやユーザーが使えるサービスとして公開すること** です。
 
 Jupyter Notebook でモデルを作っただけでは、あなただけしか使えません。デプロイすることで：
 - Web アプリケーションから予測を取得できる
@@ -186,8 +186,8 @@ curl -X POST http://localhost:8000/predict \
 1. [render.com](https://render.com) にアカウント作成
 2. **New** → **Web Service** → GitHub リポジトリを連携
 3. 設定：
-   - **Environment**: Docker
-   - **Build Command**: （Dockerfile があれば自動検出）
+   - **Environment** : Docker
+   - **Build Command** : （Dockerfile があれば自動検出）
 4. **Create Web Service** → 数分でデプロイ完了
 5. `https://your-service.onrender.com/predict` でアクセス可能
 

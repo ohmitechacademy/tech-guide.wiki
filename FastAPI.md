@@ -2,7 +2,7 @@
 
 ## Web API とは
 
-**Web API**（Application Programming Interface）とは、プログラムからHTTPで呼び出せるインターフェースです。
+**Web API** （Application Programming Interface）とは、プログラムからHTTPで呼び出せるインターフェースです。
 
 たとえば：
 - 天気アプリが気象データを取得する仕組み
@@ -16,9 +16,9 @@ DS の文脈では「訓練したモデルをAPIとして公開する」のが�
 ## FastAPI とは
 
 > **情報工学メモ：REST とは何か（ステートレス、リソース指向、HTTP メソッドとの対応）**  
-> **REST**（Representational State Transfer）は Web API の設計スタイルの一つです。主な原則は以下の3つです。①**リソース指向**：操作対象を URL で表現する（例：`/users/1` はユーザーID=1のリソース）。②**HTTP メソッドで操作を表現**：取得は `GET`、作成は `POST`、更新は `PUT/PATCH`、削除は `DELETE` と役割を分担する。③**ステートレス**：各リクエストはそれだけで完結し、サーバー側はセッション情報を保持しない（認証情報などはリクエストごとに送る）。これにより、サーバーをスケールアウト（複数台に増やす）しやすくなります。FastAPI はこの REST の原則に沿って API を作るフレームワークです。
+> **REST** （Representational State Transfer）は Web API の設計スタイルの一つです。主な原則は以下の3つです。① **リソース指向** ：操作対象を URL で表現する（例：`/users/1` はユーザーID=1のリソース）。② **HTTP メソッドで操作を表現** ：取得は `GET`、作成は `POST`、更新は `PUT/PATCH`、削除は `DELETE` と役割を分担する。③ **ステートレス** ：各リクエストはそれだけで完結し、サーバー側はセッション情報を保持しない（認証情報などはリクエストごとに送る）。これにより、サーバーをスケールアウト（複数台に増やす）しやすくなります。FastAPI はこの REST の原則に沿って API を作るフレームワークです。
 
-**Python で REST API を作るためのフレームワーク**です。Python の型ヒントを活用した自動ドキュメント生成と高速な動作が特徴です。
+**Python で REST API を作るためのフレームワーク** です。Python の型ヒントを活用した自動ドキュメント生成と高速な動作が特徴です。
 
 ```bash
 pip3 install fastapi uvicorn
@@ -171,7 +171,7 @@ CPU バウンドな処理（機械学習の推論など）は通常の `def` で
 
 ## ミドルウェア（CORS の設定）
 
-フロントエンド（Astro など別のドメイン）から API を呼ぶ場合、**CORS** の設定が必要です。
+フロントエンド（Astro など別のドメイン）から API を呼ぶ場合、 **CORS** の設定が必要です。
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
