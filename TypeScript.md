@@ -1,0 +1,207 @@
+# TypeScript
+
+## TypeScript とは
+
+**JavaScript に「型」を追加したプログラミング言語**です。Microsoft が開発しており、JavaScript の上位互換です。
+
+TypeScript で書いたコードは、最終的に JavaScript に変換（**トランスパイル**）されてブラウザで動きます。
+
+### なぜ TypeScript を使うのか
+
+JavaScript では、変数にどんな型の値でも入れられます。
+
+```js
+// JavaScript：型がないので間違いに気づきにくい
+let price = 1000;
+price = "千円";  // 文字列を入れても文句を言わない → バグの温床
+```
+
+TypeScript では型を宣言することで、間違いをコードを書いている段階で検出できます。
+
+```ts
+// TypeScript：型を指定するとエラーを即座に検出
+let price: number = 1000;
+price = "千円";  // → エラー！number 型に string は入れられない
+```
+
+Astro は TypeScript を標準でサポートしており、`.astro` ファイル内でそのまま使えます。
+
+---
+
+## 基本的な型
+
+```ts
+// 基本型
+const name: string = "近江テック";      // 文字列
+const age: number = 3;                  // 数値
+const isOpen: boolean = true;           // 真偽値
+
+// 配列
+const items: string[] = ["Git", "GitHub", "Astro"];
+const scores: number[] = [80, 90, 75];
+
+// null になる可能性がある場合
+const title: string | null = null;      // string か null
+```
+
+---
+
+## 型推論
+
+値から型を自動的に推測してくれるため、毎回型を書く必要はありません。
+
+```ts
+const name = "近江テック";    // 自動的に string と推論
+const age = 3;               // 自動的に number と推論
+
+// 明示的に型を書かなくても、間違いは検出してくれる
+age = "三歳";  // → エラー！
+```
+
+型が明らかな場合は書かなくてよく、曖昧な場合だけ書くのが実際の運用です。
+
+---
+
+## インターフェース（オブジェクトの型定義）
+
+複雑なオブジェクトの構造を定義するには **インターフェース** を使います。
+
+```ts
+interface NewsItem {
+  title: string;
+  date: string;
+  category: string;
+  published: boolean;
+}
+
+const news: NewsItem = {
+  title: "春のオープンキャンパス",
+  date: "2024-03-01",
+  category: "イベント",
+  published: true,
+};
+
+// title プロパティが抜けているとエラーになる
+```
+
+---
+
+## 関数の型定義
+
+引数と戻り値に型をつけます。
+
+```ts
+// 引数の型と戻り値の型を指定
+function greet(name: string): string {
+  return `こんにちは、${name}さん！`;
+}
+
+// 戻り値がない場合は void
+function logMessage(message: string): void {
+  console.log(message);
+}
+
+// オプション引数（?をつけると省略可能）
+function createTitle(title: string, suffix?: string): string {
+  return suffix ? `${title} - ${suffix}` : title;
+}
+```
+
+---
+
+## Astro での TypeScript
+
+Astro のフロントマターでは TypeScript をそのまま使えます。
+
+```astro
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "説明なし" } = Astro.props;
+---
+
+<h1>{title}</h1>
+<p>{description}</p>
+```
+
+### コンテンツコレクションの型定義
+
+`src/content/config.ts` でコンテンツの型を定義できます。
+
+```ts
+import { defineCollection, z } from 'astro:content';
+
+const news = defineCollection({
+  schema: z.object({
+    title: z.string(),
+    date: z.date(),
+    category: z.string(),
+    published: z.boolean().default(true),
+  }),
+});
+
+export const collections = { news };
+```
+
+これにより、Markdown のフロントマターの型チェックが自動で行われます。
+
+---
+
+## 型エラーの読み方
+
+TypeScript のエラーメッセージは最初難しく見えますが、パターンを覚えると読めるようになります。
+
+```
+Type 'string' is not assignable to type 'number'
+```
+→ `number` 型の変数に `string` を入れようとしています
+
+```
+Property 'title' is missing in type '{}' but required in type 'NewsItem'
+```
+→ `NewsItem` 型に必須の `title` プロパティが足りていません
+
+```
+Argument of type 'null' is not assignable to parameter of type 'string'
+```
+→ `null` かもしれない値を、`null` を受け付けない関数に渡しています  
+→ `if (value !== null)` でチェックしてから使うか、型を `string | null` にします
+
+---
+
+## JavaScript との違い まとめ
+
+| | JavaScript | TypeScript |
+|-|-----------|-----------|
+| 型宣言 | 不要 | 任意（推奨） |
+| 型チェック | なし | コンパイル時にチェック |
+| ファイル拡張子 | `.js` / `.jsx` | `.ts` / `.tsx` |
+| Astro での使用 | 可 | 可（標準） |
+| 学習コスト | 低い | やや高い |
+
+---
+
+## よくある疑問
+
+**Q. TypeScript は必須？**  
+A. 必須ではありませんが、Astro プロジェクトでは標準サポートされており、型安全性が上がるため使うことを推奨します。既存の JavaScript コードはそのまま動くので、徐々に型を追加していくことも可能です。
+
+**Q. `.ts` ファイルはそのままブラウザで動く？**  
+A. 動きません。`tsc`（TypeScript コンパイラ）や Astro のビルドプロセスで JavaScript に変換されます。
+
+**Q. `any` 型って何？**  
+A. すべての型を受け入れる型で、TypeScript の型チェックを無効化します。型が分からないときの逃げ道ですが、多用するとTypeScriptの意味がなくなるため避けましょう。
+
+---
+
+## 関連ページ
+
+- [JavaScript 基礎](JavaScript) — TypeScript の前提知識
+- [Astro](Astro) — TypeScript を使う主な場所
+
+---
+
+[← STEP 14: Python 基礎](Python) ／ [STEP 16: データベース基礎 →](データベース基礎)

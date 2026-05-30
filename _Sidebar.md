@@ -35,3 +35,7 @@
 **コース 4｜発展**
 
 14. [Python 基礎](Python)
+15. [TypeScript](TypeScript)
+16. [データベース基礎](データベース基礎)
+17. [Linux 基礎](Linux基礎)
+18. [CI/CD](CI-CD)

@@ -56,6 +56,10 @@ Web 開発に必要な言語・プロトコル・セキュリティの知識で�
 | STEP | ページ | 内容 |
 |------|--------|------|
 | 14 | [Python 基礎](Python) | スクリプト・ファイル操作・スクレイピング・コンテンツ自動生成 |
+| 15 | [TypeScript](TypeScript) | 型安全な JavaScript・Astro での型定義 |
+| 16 | [データベース基礎](データベース基礎) | SQL・テーブル設計・PostgreSQL |
+| 17 | [Linux 基礎](Linux基礎) | ファイル権限・プロセス管理・SSH |
+| 18 | [CI/CD](CI-CD) | GitHub Actions・自動テスト・自動デプロイ |
 
 ---
 
