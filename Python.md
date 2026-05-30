@@ -79,8 +79,8 @@ sorted_items = sorted(records, key=lambda r: r["score"], reverse=True)
 ```bash
 # 仮想環境を作成・有効化
 python3 -m venv .venv
-source .venv/bin/activate      # Mac / Linux
 .venv\Scripts\activate         # Windows
+source .venv/bin/activate      # Mac / Linux
 
 # パッケージ管理
 pip install fastapi pandas scikit-learn streamlit

@@ -174,8 +174,9 @@ print(f"CV Accuracy: {scores.mean():.4f} ± {scores.std():.4f}")
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# 日本語フォント設定（Mac の場合）
-plt.rcParams["font.family"] = "Hiragino Sans"
+# 日本語フォント設定
+plt.rcParams["font.family"] = "MS Gothic"      # Windows
+# plt.rcParams["font.family"] = "Hiragino Sans" # Mac の場合はこちら
 
 # ヒストグラム
 plt.figure(figsize=(8, 5))
