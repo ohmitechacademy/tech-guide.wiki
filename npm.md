@@ -157,4 +157,4 @@ A. パッケージの正確なバージョンを記録したファイルです�
 
 ---
 
-[← STEP 6: Markdown](Markdown) ／ [STEP 8: JavaScript 基礎 →](JavaScript)
+[← STEP 9: セキュリティ](セキュリティ) ／ [STEP 11: Astro →](Astro)

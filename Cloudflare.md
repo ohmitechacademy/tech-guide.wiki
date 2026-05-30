@@ -114,4 +114,4 @@ A. Deployments タブの右上に **「Retry deployment」** ボタンがあり�
 
 ---
 
-[← STEP 10: Docker](Docker)
+[← STEP 12: Docker](Docker) ／ [STEP 14: Python 基礎 →](Python)

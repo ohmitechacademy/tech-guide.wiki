@@ -240,4 +240,4 @@ A. エラーになります。値を後で変える可能性がある場合は `
 
 ---
 
-[← STEP 7: npm / Node.js](npm) ／ [STEP 9: Astro →](Astro)
+[← STEP 6: Markdown](Markdown) ／ [STEP 8: ネットワーク基礎 →](ネットワーク基礎)

@@ -187,4 +187,4 @@ A. `volumes` の設定により、ローカルのファイルとコンテナが�
 
 ---
 
-[← STEP 9: Astro](Astro) ／ [STEP 11: Cloudflare →](Cloudflare)
+[← STEP 11: Astro](Astro) ／ [STEP 13: Cloudflare →](Cloudflare)

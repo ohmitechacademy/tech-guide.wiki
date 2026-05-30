@@ -177,4 +177,4 @@ A. `public/images/` フォルダに置くのが一般的です。`public/` に�
 
 ---
 
-[← STEP 8: JavaScript 基礎](JavaScript) ／ [STEP 10: Docker →](Docker)
+[← STEP 10: npm / Node.js](npm) ／ [STEP 12: Docker →](Docker)
