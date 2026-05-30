@@ -45,6 +45,9 @@ let count = 0;                          // 後で変更する値
 > **Astro での慣習：**  
 > フロントマター内では基本的に `const` を使います。
 
+> **Python で言うと：**  
+> Python に `const` / `let` の区別はなく、すべて `変数名 = 値` で書きます。JavaScript では「後で変更するか」を宣言時に明示します。`const` ≒ 変更しない変数、`let` ≒ 通常の変数、というイメージです。
+
 ---
 
 ## 文字列
@@ -84,6 +87,9 @@ console.log(members[0]);  // "田中"
 console.log(members[2]);  // "佐藤"
 ```
 
+> **Python で言うと：**  
+> JavaScript の配列（`Array`）は Python のリスト（`list`）に相当します。`[1, 2, 3]` の表記は全く同じです。インデックスが 0 始まりなのも同じです。
+
 ### .map() で繰り返し処理
 
 配列の各要素に同じ処理を行い、新しい配列を作ります。Astro で一覧表示するときによく使います。
@@ -112,6 +118,9 @@ const items = ["Git", "GitHub", "Astro"];
 ## オブジェクト
 
 **オブジェクト**とは、関連するデータをまとめた構造です。`キー: 値` の形で書きます。
+
+> **Python で言うと：**  
+> JavaScript のオブジェクト `{ key: value }` は Python の辞書（`dict`）`{"key": value}` に相当します。アクセス方法も `obj.name` （ドット記法）と `obj["name"]` の両方が使えます（Python では後者のみ）。
 
 ```js
 const person = {
@@ -224,6 +233,9 @@ allNews.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 `.map()` 以外にも、よく使う配列メソッドを覚えておきましょう。
 
+> **Python で言うと：**  
+> `.map(fn)` は Python のリスト内包表記 `[fn(x) for x in arr]` または `list(map(fn, arr))` に相当します。
+
 ### .filter()：条件に合う要素だけ取り出す
 
 ```js
@@ -236,6 +248,9 @@ console.log(passed);  // [82, 91]
 // Astro での例：公開済み記事だけ表示
 const published = allNews.filter((item) => item.data.published === true);
 ```
+
+> **Python で言うと：**  
+> `.filter(fn)` は `[x for x in arr if fn(x)]` に相当します。
 
 ### .find()：条件に合う最初の要素を1つ取り出す
 
@@ -264,6 +279,9 @@ console.log(total);  // 2500
 ## 非同期処理（async / await）
 
 データの取得やファイル読み込みなど、**完了まで時間がかかる処理**を扱うときに使います。
+
+> **Python で言うと：**  
+> Python にも `async def` / `await` があります（`asyncio` モジュール）。FastAPI もこの仕組みを使っており、書き方はほぼ同じです。JavaScript は非同期がより中心的な言語設計になっています。
 
 > **なぜ必要？**  
 > JavaScript は基本的に上から順に実行されますが、サーバーへのデータ取得など時間のかかる処理を待たずに次の行を実行してしまいます。`async/await` を使うと「この処理が終わるまで待って」と指示できます。
@@ -411,4 +429,4 @@ A. エラーになります。値を後で変える可能性がある場合は `
 
 ---
 
-[← STEP 7: Markdown](Markdown) ／ [STEP 9: TypeScript →](TypeScript)
+[← STEP 9: Markdown](Markdown) ／ [STEP 11: TypeScript →](TypeScript)

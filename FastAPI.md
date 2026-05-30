@@ -1,0 +1,254 @@
+# Python × Web API（FastAPI）
+
+## Web API とは
+
+**Web API**（Application Programming Interface）とは、プログラムからHTTPで呼び出せるインターフェースです。
+
+たとえば：
+- 天気アプリが気象データを取得する仕組み
+- フロントエンド（Astro）がデータをサーバーから取得する仕組み
+- scikit-learn モデルに予測をリクエストする仕組み
+
+DS の文脈では「訓練したモデルをAPIとして公開する」のが典型的な使い方です。
+
+---
+
+## FastAPI とは
+
+**Python で REST API を作るためのフレームワーク**です。Python の型ヒントを活用した自動ドキュメント生成と高速な動作が特徴です。
+
+```bash
+pip3 install fastapi uvicorn
+```
+
+> **uvicorn** は FastAPI アプリを動かすための ASGI サーバーです。
+
+---
+
+## 最初の API
+
+```python
+# main.py
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"message": "Hello, FastAPI!"}
+
+@app.get("/items/{item_id}")
+def read_item(item_id: int, q: str = None):
+    return {"item_id": item_id, "q": q}
+```
+
+起動：
+
+```bash
+uvicorn main:app --reload
+# → http://localhost:8000 で API が起動
+# → http://localhost:8000/docs で自動生成ドキュメントが見られる
+```
+
+**`--reload`** をつけると、コードを変更するたびに自動再起動します（開発時に便利）。
+
+---
+
+## HTTP メソッドとエンドポイント
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+# 仮のデータストア
+items = []
+
+# GET：データを取得する
+@app.get("/items")
+def get_items():
+    return items
+
+# POST：データを作成する
+class Item(BaseModel):
+    name: str
+    price: float
+    in_stock: bool = True
+
+@app.post("/items")
+def create_item(item: Item):
+    items.append(item)
+    return item
+
+# DELETE：データを削除する
+@app.delete("/items/{index}")
+def delete_item(index: int):
+    removed = items.pop(index)
+    return {"removed": removed}
+```
+
+---
+
+## Pydantic モデル（型の自動検証）
+
+Pydantic を使うと、リクエストのデータを型で検証できます。
+
+```python
+from pydantic import BaseModel, Field
+from typing import Optional
+from datetime import date
+
+class NewsItem(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    content: str
+    author: str
+    published_at: date
+    tags: list[str] = []
+    is_published: bool = False
+
+@app.post("/news")
+def create_news(item: NewsItem):
+    # FastAPI が自動でバリデーションしてくれる
+    # 型が合わなければ 422 エラーが返る
+    return {"created": item}
+```
+
+---
+
+## pandas と組み合わせる
+
+```python
+import pandas as pd
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+
+app = FastAPI()
+
+@app.get("/data/summary")
+def get_summary():
+    df = pd.read_csv("data.csv")
+    summary = {
+        "rows": len(df),
+        "columns": list(df.columns),
+        "mean_score": df["score"].mean(),
+        "top10": df.nlargest(10, "score").to_dict(orient="records"),
+    }
+    return summary
+
+@app.get("/data/filter")
+def filter_data(min_score: float = 0, category: str = None):
+    df = pd.read_csv("data.csv")
+    if min_score:
+        df = df[df["score"] >= min_score]
+    if category:
+        df = df[df["category"] == category]
+    return df.to_dict(orient="records")
+```
+
+---
+
+## 非同期処理（async def）
+
+FastAPI は非同期処理に対応しています。I/O 待ちが多い処理（DB クエリ、外部API呼び出し）は `async def` にすると並列処理できます。
+
+```python
+import httpx  # 非同期HTTPクライアント
+
+@app.get("/external-data")
+async def get_external():
+    async with httpx.AsyncClient() as client:
+        response = await client.get("https://api.example.com/data")
+        return response.json()
+```
+
+CPU バウンドな処理（機械学習の推論など）は通常の `def` でも構いません。
+
+---
+
+## ミドルウェア（CORS の設定）
+
+フロントエンド（Astro など別のドメイン）から API を呼ぶ場合、**CORS** の設定が必要です。
+
+```python
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:4321", "https://ohmitechacademy.com"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+```
+
+---
+
+## 自動ドキュメント
+
+FastAPI は型情報から自動でAPIドキュメントを生成します。
+
+| URL | 内容 |
+|-----|------|
+| `http://localhost:8000/docs` | Swagger UI（インタラクティブに試せる） |
+| `http://localhost:8000/redoc` | ReDoc（読みやすい仕様書） |
+
+ブラウザから直接APIをテストできるため、開発・デバッグが非常に楽です。
+
+---
+
+## Docker で動かす
+
+```dockerfile
+# Dockerfile
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+```txt
+# requirements.txt
+fastapi
+uvicorn
+pandas
+scikit-learn
+joblib
+```
+
+```bash
+docker build -t my-api .
+docker run -p 8000:8000 my-api
+```
+
+---
+
+## よくある疑問
+
+**Q. Flask との違いは？**  
+A. FastAPI は型ヒントを活用した自動バリデーション・ドキュメント生成・非同期対応が標準で付いています。Flask はシンプルで歴史が長く情報も多いですが、型の安全性は弱いです。新規プロジェクトは FastAPI が推奨されることが多いです。
+
+**Q. データは DB に保存すべき？**  
+A. 本番APIでは必須です。このページのサンプルはメモリやCSVを使っていますが、再起動でデータが消えます。[データベース × Web](データベース-Web) ページで DB との接続方法を解説します。
+
+**Q. 認証はどうする？**  
+A. FastAPI には OAuth2・JWT 認証のサポートが組み込まれています。公式ドキュメントの「Security」セクションを参照してください。
+
+---
+
+## 関連ページ
+
+- [pandas / scikit-learn / matplotlib](pandas-sklearn) — モデルの準備
+- [機械学習モデルのデプロイ](MLデプロイ) — この API を本番に公開する
+- [データベース × Web](データベース-Web) — データの永続化
+- [Docker](Docker) — コンテナ化の詳細
+- [セキュリティ](セキュリティ) — API のセキュリティ対策
+
+---
+
+[← STEP 19: Streamlit](Streamlit) ／ [STEP 21: 機械学習モデルのデプロイ →](MLデプロイ)

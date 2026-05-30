@@ -4,7 +4,7 @@
 
 ---
 
-**コース 1｜開発環境の基礎**
+**コース 1｜開発環境を整える**
 
 1. [ターミナル](ターミナル)
 2. [環境構築](環境構築)
@@ -14,28 +14,37 @@
 
 ---
 
-**コース 2｜Web と通信の基礎**
+**コース 2｜Web の仕組みを理解する**
 
-6. [HTML / CSS](HTML-CSS)
-7. [Markdown](Markdown)
-8. [JavaScript 基礎](JavaScript)
-9. [TypeScript](TypeScript)
-10. [ネットワーク基礎](ネットワーク基礎)
-11. [セキュリティ](セキュリティ)
+6. [ネットワーク基礎](ネットワーク基礎)
+7. [セキュリティ](セキュリティ)
+8. [HTML / CSS](HTML-CSS)
+9. [Markdown](Markdown)
 
 ---
 
-**コース 3｜ota_hp 実践**
+**コース 3｜フロントエンド開発**
 
+10. [JavaScript 基礎](JavaScript)
+11. [TypeScript](TypeScript)
 12. [npm / Node.js](npm)
 13. [Astro](Astro)
+
+---
+
+**コース 4｜インフラ・デプロイ**
+
 14. [Docker](Docker)
 15. [Cloudflare](Cloudflare)
 16. [CI/CD](CI-CD)
 
 ---
 
-**コース 4｜発展**
+**コース 5｜データサイエンス × Web**
 
 17. [Python 基礎](Python)
-18. [データベース基礎](データベース基礎)
+18. [pandas / scikit-learn / matplotlib](pandas-sklearn)
+19. [Streamlit](Streamlit)
+20. [Python × Web API（FastAPI）](FastAPI)
+21. [機械学習モデルのデプロイ](MLデプロイ)
+22. [データベース × Web](データベース-Web)

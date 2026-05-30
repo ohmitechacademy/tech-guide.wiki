@@ -28,13 +28,16 @@ Astro は TypeScript を標準でサポートしており、`.astro` ファイ�
 
 ---
 
+> **Python で言うと：**  
+> Python 3.5 以降の型ヒント `name: str` に相当します。Python の型ヒントは実行時に無視されますが、TypeScript の型チェックはコンパイル時に強制されます。
+
 ## 基本的な型
 
 ```ts
 // 基本型
-const name: string = "近江テック";      // 文字列
-const age: number = 3;                  // 数値
-const isOpen: boolean = true;           // 真偽値
+const name: string = "近江テック";      // 文字列（Python: str）
+const age: number = 3;                  // 数値（Python: int / float）
+const isOpen: boolean = true;           // 真偽値（Python: bool）
 
 // 配列
 const items: string[] = ["Git", "GitHub", "Astro"];
@@ -65,6 +68,16 @@ age = "三歳";  // → エラー！
 ## インターフェース（オブジェクトの型定義）
 
 複雑なオブジェクトの構造を定義するには **インターフェース** を使います。
+
+> **Python で言うと：**  
+> Python の `TypedDict`（辞書の型定義）や `@dataclass` に相当します。  
+> ```python
+> from typing import TypedDict
+> class NewsItem(TypedDict):
+>     title: str
+>     date: str
+>     published: bool
+> ```
 
 ```ts
 interface NewsItem {
@@ -178,6 +191,9 @@ Argument of type 'null' is not assignable to parameter of type 'string'
 
 `|`（パイプ）で複数の型を組み合わせます。
 
+> **Python で言うと：**  
+> `string | null` は Python の `Optional[str]`（または `str | None`）に相当します。Python 3.10 以降は `str | int` のように書けます。
+
 ```ts
 // string か null のいずれか
 let title: string | null = null;
@@ -287,4 +303,4 @@ A. すべての型を受け入れる型で、TypeScript の型チェックを無
 
 ---
 
-[← STEP 8: JavaScript 基礎](JavaScript) ／ [STEP 10: ネットワーク基礎 →](ネットワーク基礎)
+[← STEP 10: JavaScript 基礎](JavaScript) ／ [STEP 12: npm / Node.js →](npm)

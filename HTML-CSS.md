@@ -295,4 +295,4 @@ A. 16進数のカラーコードです。`#RRGGBB`（赤・緑・青）の形式
 
 ---
 
-[← STEP 5: GitHub](GitHub) ／ [STEP 7: Markdown →](Markdown)
+[← STEP 7: セキュリティ](セキュリティ) ／ [STEP 9: Markdown →](Markdown)

@@ -227,4 +227,4 @@ A. 読むだけなら不要です。コードのプッシュや PR の作成に�
 
 ---
 
-[← STEP 4: Git](Git) ／ [STEP 6: HTML / CSS →](HTML-CSS)
+[← STEP 4: Git](Git) ／ [STEP 6: ネットワーク基礎 →](ネットワーク基礎)

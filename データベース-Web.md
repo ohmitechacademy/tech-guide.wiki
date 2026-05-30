@@ -1,0 +1,316 @@
+# データベース × Web
+
+> **データサイエンス学部の方へ：**  
+> SQL の基本（SELECT・JOIN・集計など）は既習の前提で書いています。  
+> このページでは **Web アプリ・API からデータベースを使う方法** に集中します。
+
+---
+
+## Web 開発でのデータベースの役割
+
+静的サイト（`ota_hp` のような Astro サイト）はデータベースを使いませんが、動的な Web アプリには必須です。
+
+| ユースケース | 例 |
+|------------|-----|
+| ユーザー管理 | 会員登録・ログイン・プロフィール |
+| コンテンツ管理 | 記事・商品・イベントの CRUD |
+| 分析結果の保存 | ML モデルの予測ログ・統計サマリー |
+| セッション管理 | カート・フォームの一時保存 |
+
+---
+
+## Web 開発でよく使う DB の種類
+
+| DB | 特徴 | 用途 |
+|----|------|------|
+| **PostgreSQL** | 高機能・型が豊富（配列・JSON対応） | 本番 Web サービス全般 |
+| **MySQL / MariaDB** | 高速・シェアが大きい | Web アプリ全般 |
+| **SQLite** | ファイル1つで動く・設定不要 | 開発・小規模ツール・Streamlit アプリ |
+| **Redis** | インメモリ・超高速 | キャッシュ・セッション管理 |
+
+---
+
+## SQL クイックリファレンス
+
+DS コースで学んだ内容の確認用です。
+
+```sql
+-- 基本的な取得
+SELECT id, name, score
+FROM   users
+WHERE  score >= 80
+ORDER  BY score DESC
+LIMIT  10;
+
+-- 集計
+SELECT   category, COUNT(*) AS count, AVG(score) AS avg_score
+FROM     users
+GROUP BY category
+HAVING   COUNT(*) >= 5;
+
+-- JOIN
+SELECT u.name, o.amount, o.created_at
+FROM   users  u
+JOIN   orders o ON u.id = o.user_id
+WHERE  o.created_at >= '2024-01-01';
+
+-- サブクエリ
+SELECT *
+FROM   users
+WHERE  score > (SELECT AVG(score) FROM users);
+
+-- INSERT / UPDATE / DELETE
+INSERT INTO users (name, email) VALUES ('田中', 'tanaka@example.com');
+UPDATE users SET score = 95 WHERE id = 1;
+DELETE FROM users WHERE id = 1;   -- WHERE 忘れに注意！
+```
+
+---
+
+## Python から PostgreSQL に接続する
+
+### psycopg2（生SQL）
+
+```bash
+pip install psycopg2-binary
+```
+
+```python
+import psycopg2
+import os
+
+# 接続（接続情報は環境変数で管理）
+conn = psycopg2.connect(os.environ["DATABASE_URL"])
+cur  = conn.cursor()
+
+# クエリ実行（SQL インジェクション対策：%s でプレースホルダ）
+cur.execute(
+    "SELECT id, name, score FROM users WHERE score >= %s",
+    (80,)  # ← タプルで渡す
+)
+rows = cur.fetchall()
+for row in rows:
+    print(row)  # (1, '田中', 88.5)
+
+# 書き込み操作はコミットが必要
+cur.execute(
+    "INSERT INTO users (name, email) VALUES (%s, %s)",
+    ("山田", "yamada@example.com")
+)
+conn.commit()
+
+cur.close()
+conn.close()
+```
+
+### SQLAlchemy（ORM・推奨）
+
+**ORM**（Object Relational Mapper）とは、DB のテーブルを Python クラスとして扱える仕組みです。SQL を直接書く量を減らし、型安全に操作できます。
+
+```bash
+pip install sqlalchemy psycopg2-binary
+```
+
+```python
+from sqlalchemy import create_engine, Column, Integer, String, Float
+from sqlalchemy.orm import DeclarativeBase, Session
+
+DATABASE_URL = "postgresql://user:pass@localhost:5432/mydb"
+engine = create_engine(DATABASE_URL)
+
+# テーブル定義
+class Base(DeclarativeBase):
+    pass
+
+class User(Base):
+    __tablename__ = "users"
+    id    = Column(Integer, primary_key=True, autoincrement=True)
+    name  = Column(String(100), nullable=False)
+    email = Column(String(255), unique=True)
+    score = Column(Float, default=0.0)
+
+# テーブル作成
+Base.metadata.create_all(engine)
+
+# CRUD 操作
+with Session(engine) as session:
+    # Create
+    user = User(name="田中", email="tanaka@example.com", score=88.5)
+    session.add(user)
+    session.commit()
+
+    # Read
+    users = session.query(User).filter(User.score >= 80).all()
+    for u in users:
+        print(u.name, u.score)
+
+    # Update
+    user = session.get(User, 1)
+    user.score = 95.0
+    session.commit()
+
+    # Delete
+    session.delete(user)
+    session.commit()
+```
+
+---
+
+## FastAPI × データベース
+
+FastAPI と SQLAlchemy を組み合わせた典型的なパターンです。
+
+```python
+from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy.orm import Session
+from pydantic import BaseModel
+
+app = FastAPI()
+
+# DB セッションを各リクエストで取得・解放する依存関係
+def get_db():
+    db = Session(engine)
+    try:
+        yield db
+    finally:
+        db.close()
+
+class UserCreate(BaseModel):
+    name: str
+    email: str
+
+class UserResponse(BaseModel):
+    id: int
+    name: str
+    score: float
+
+    class Config:
+        from_attributes = True  # ORM モデルから変換
+
+@app.get("/users", response_model=list[UserResponse])
+def list_users(db: Session = Depends(get_db)):
+    return db.query(User).all()
+
+@app.post("/users", response_model=UserResponse)
+def create_user(data: UserCreate, db: Session = Depends(get_db)):
+    user = User(**data.dict())
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+@app.get("/users/{user_id}", response_model=UserResponse)
+def get_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.get(User, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="ユーザーが見つかりません")
+    return user
+```
+
+---
+
+## N+1 問題（Web DB でよく起きるバグ）
+
+DS の文脈ではあまり意識しませんが、Web API では重要なパフォーマンス問題です。
+
+```python
+# ❌ N+1 問題：ユーザー数だけ SQL が発行される
+users = session.query(User).all()          # SQL × 1
+for user in users:
+    orders = session.query(Order).filter(
+        Order.user_id == user.id
+    ).all()                                 # SQL × N 回！
+
+# ✅ JOIN で一度に取得する
+from sqlalchemy.orm import joinedload
+
+users = session.query(User).options(
+    joinedload(User.orders)
+).all()                                     # SQL × 2（最適）
+```
+
+---
+
+## Docker で PostgreSQL を起動する
+
+```yaml
+# docker-compose.yml
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER:     myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB:       mydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # データを永続化
+
+volumes:
+  postgres_data:
+```
+
+```bash
+docker compose up -d   # バックグラウンドで起動
+
+# 接続確認
+DATABASE_URL=postgresql://myuser:mypassword@localhost:5432/mydb
+```
+
+---
+
+## Streamlit × SQLite（手軽なデータ永続化）
+
+Streamlit の小規模ツールでは SQLite が手軽です。
+
+```python
+import sqlite3
+import streamlit as st
+import pandas as pd
+
+conn = sqlite3.connect("predictions.db", check_same_thread=False)
+conn.execute("""
+    CREATE TABLE IF NOT EXISTS logs (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        input TEXT,
+        prediction INTEGER,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+""")
+
+# 予測ログを保存
+def save_log(input_data: dict, prediction: int):
+    import json
+    conn.execute(
+        "INSERT INTO logs (input, prediction) VALUES (?, ?)",
+        (json.dumps(input_data), prediction)
+    )
+    conn.commit()
+
+# ログを表示
+logs = pd.read_sql("SELECT * FROM logs ORDER BY created_at DESC LIMIT 50", conn)
+st.dataframe(logs)
+```
+
+---
+
+## よくある疑問
+
+**Q. DS で使う pandas の DataFrame と DB のテーブルの違いは？**  
+A. DataFrame はメモリ上の一時的なデータ構造です。DB は永続化されており、複数のユーザー・サーバーから同時アクセスできます。Web アプリでは DB が必須ですが、分析作業には DataFrame が便利です。両者を組み合わせる（`pd.read_sql()` で DB からDataFrameへ）のが典型的なパターンです。
+
+**Q. ORM を使うべき？生 SQL を書くべき？**  
+A. 一般的な CRUD は ORM が便利です。複雑な集計・分析クエリや、パフォーマンスが重要な箇所は生 SQL（またはSQLAlchemy の `text()`）を使うのが現実的な判断です。
+
+---
+
+## 関連ページ
+
+- [セキュリティ](セキュリティ) — 接続情報の安全な管理（.env）
+- [Docker](Docker) — PostgreSQL をローカルで動かす
+- [Python × Web API（FastAPI）](FastAPI) — API との組み合わせ
+
+---
+
+[← STEP 21: 機械学習モデルのデプロイ](MLデプロイ)

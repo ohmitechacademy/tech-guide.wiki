@@ -232,4 +232,4 @@ git commit -m "変更内容"
 
 ---
 
-[← STEP 6: HTML / CSS](HTML-CSS) ／ [STEP 8: JavaScript 基礎 →](JavaScript)
+[← STEP 8: HTML / CSS](HTML-CSS) ／ [STEP 10: JavaScript 基礎 →](JavaScript)
