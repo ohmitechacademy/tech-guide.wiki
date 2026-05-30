@@ -43,12 +43,14 @@ Bさんの Windows でも
 
 ### 開発環境を起動する
 
+> リポジトリのクローン（初回のダウンロード）は [環境構築](環境構築) ページで済んでいるはずです。  
+> `ota_hp` フォルダに移動してから、以下のコマンドを実行してください。
+
 ```bash
-# 1. リポジトリをクローン（初回だけ）
-git clone https://github.com/ohmitechacademy/ota_hp.git
+# ota_hp フォルダに移動
 cd ota_hp
 
-# 2. コンテナを起動
+# コンテナを起動
 docker compose up
 ```
 

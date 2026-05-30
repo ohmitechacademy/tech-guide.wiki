@@ -1,5 +1,15 @@
 # npm / Node.js
 
+## このプロジェクトでの前提
+
+このプロジェクトでは **Docker を使って開発環境を起動します**。  
+そのため、`npm run dev` などのコマンドは Docker が自動的にコンテナ内で実行してくれます。  
+**普段の作業で npm コマンドを手動で叩くことはほとんどありません。**
+
+ただし、npm・Node.js・package.json の仕組みを理解しておくと、エラーが起きたときや設定を変更したいときに役立ちます。
+
+---
+
 ## Node.js とは
 
 **JavaScript をブラウザの外（自分の PC 上）で動かすための実行環境**です。
@@ -93,8 +103,8 @@ npm run dev
 npm run build
 ```
 
-> サイトを HTML/CSS ファイルに変換して `dist/` フォルダに出力します。  
-> Cloudflare Pages がデプロイ時に自動で実行します。
+> **ビルド**とは、Astro のコードをブラウザが読める HTML/CSS/JS ファイルに変換する作業です。  
+> `dist/` フォルダに出力されます。Cloudflare Pages がデプロイ時に自動で実行してくれるので、手動で実行する機会は少ないです。
 
 ### 特定のパッケージを追加する
 
@@ -106,19 +116,23 @@ npm install パッケージ名
 
 ---
 
-## Docker を使っている場合
+## Docker 環境での npm コマンド
 
-Docker 環境では、`npm` コマンドはコンテナ内で実行する必要があります。
+このプロジェクトでは Docker を使うため、npm コマンドは **コンテナの中** で実行する必要があります。ローカルの PC に Node.js がなくても動作します。
 
 ```bash
-# コンテナ内で npm install を実行
+# 通常の開発（docker compose up で npm run dev が自動実行される）
+docker compose up
+
+# コンテナ内で npm install を手動実行（package.json が変わったとき）
 docker compose exec web npm install
 
-# または、コンテナを再ビルドする
+# コンテナを再ビルド（Dockerfile や package.json に大きな変更があったとき）
 docker compose up --build
 ```
 
-通常の `npm run dev` は Docker が自動で実行してくれるので、手動で実行する必要はほとんどありません。
+> **ローカルで `npm install` を実行しても意味がありません。**  
+> Docker 環境の中に Node.js が入っているため、コンテナの外（ローカル PC）で npm コマンドを実行しても、コンテナには反映されません。
 
 ---
 

@@ -118,6 +118,10 @@ git commit -m "Git ページの内容を追記"
 git push origin master
 ```
 
+> **`master` ブランチについて**  
+> ふだんのコード管理では `main` ブランチを使いますが、GitHub Wiki は GitHub が管理する別リポジトリで、デフォルトが `master` になっています。  
+> これは GitHub の仕様であり、間違いではありません。Wiki 専用の話として覚えておいてください。
+
 ---
 
 ## よくある疑問
