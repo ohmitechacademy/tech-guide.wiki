@@ -251,10 +251,28 @@ date: 2024-03-01
 
 ```bash
 npm install        # パッケージをインストール（初回・package.json が変わったとき）
-npm run dev        # 開発サーバーを起動
-npm run build      # 本番用にビルド（Cloudflare Pages が自動で実行）
-npm run preview    # ビルド結果をローカルでプレビュー
+npm run dev        # 開発サーバーを起動（localhost のみ・デプロイなし）
+npm run build      # 本番用にビルド → dist/ フォルダに HTML/CSS/JS を出力
+npm run preview    # ビルド結果をローカルでプレビュー（本番に近い状態を確認）
 ```
+
+### 開発からデプロイまでの流れ
+
+```
+① npm run dev     → ローカルで確認（localhost:4321）
+      ↓
+② コードを編集・確認を繰り返す
+      ↓
+③ git commit → git push → Pull Request → main にマージ
+      ↓
+④ Cloudflare Pages が npm run build を自動実行
+      ↓
+⑤ dist/ の中身がサーバーに配置される（＝デプロイ完了）
+      ↓
+⑥ 本番サイトに反映
+```
+
+> `npm run build` は手動で実行する必要はありません。main ブランチへのマージをきっかけに Cloudflare Pages が自動で実行します。ローカルで事前にビルドを確認したい場合（エラーの予防など）のみ手動実行します。
 
 ---
 

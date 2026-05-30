@@ -63,8 +63,12 @@ git clone https://github.com/ohmitechacademy/ota_hp.git
       ↓
 ④ 問題なければ「Merge」して main に取り込む
       ↓
-⑤ Cloudflare Pages が自動でサイトを更新
+⑤ Cloudflare Pages が変更を検知して自動ビルド・デプロイ
+      ↓
+⑥ 本番サイト（ohmitechacademy.com）に反映完了
 ```
+
+> **「デプロイ」とは：** コードをインターネット上のサーバーに置き、誰でもアクセスできる状態にすることです。このプロジェクトでは **main ブランチへのマージが自動的にデプロイをトリガーします**。手動でサーバーにファイルをアップロードする作業は不要です。詳しくは [Cloudflare](Cloudflare) ページで解説しています。
 
 ### Pull Request の作り方
 
