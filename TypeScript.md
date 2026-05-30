@@ -172,6 +172,89 @@ Argument of type 'null' is not assignable to parameter of type 'string'
 
 ---
 
+## Union 型・Literal 型
+
+### Union 型（複数の型のいずれか）
+
+`|`（パイプ）で複数の型を組み合わせます。
+
+```ts
+// string か null のいずれか
+let title: string | null = null;
+title = "記事タイトル";  // OK
+title = 42;             // → エラー！
+
+// 特定の文字列だけ許可（Literal 型）
+type Status = "draft" | "published" | "archived";
+let status: Status = "published";
+status = "deleted";  // → エラー！"deleted" は Status に含まれない
+```
+
+Astro のコンテンツ管理でよく使います。
+
+```ts
+// Literal 型でカテゴリを限定する
+type Category = "イベント" | "お知らせ" | "採用";
+
+interface NewsItem {
+  title: string;
+  category: Category;  // この3つ以外は型エラー
+}
+```
+
+### Intersection 型（複数の型をすべて満たす）
+
+`&` で型を合成します。
+
+```ts
+interface Named {
+  name: string;
+}
+
+interface Dated {
+  date: string;
+}
+
+type NewsEntry = Named & Dated;  // name と date 両方が必要
+
+const entry: NewsEntry = {
+  name: "イベント",
+  date: "2024-03-01",
+};
+```
+
+---
+
+## tsconfig.json（TypeScript の設定）
+
+プロジェクトルートにある `tsconfig.json` が TypeScript の動作設定です。Astro が自動生成するので基本的に触りませんが、重要なオプションを把握しておきましょう。
+
+```json
+{
+  "compilerOptions": {
+    "strict": true,          // 厳格モード（推奨）。型チェックを最大限に有効化
+    "target": "ES2022",      // 出力する JavaScript のバージョン
+    "module": "ESNext",      // モジュール形式
+    "jsx": "preserve",       // JSX の処理方法（Astro が設定）
+    "baseUrl": ".",          // import のベースパス
+    "paths": {
+      "@components/*": ["src/components/*"],  // パスのエイリアス
+      "@layouts/*": ["src/layouts/*"]
+    }
+  }
+}
+```
+
+### `strict` モードで有効になる主な検査
+
+| チェック | 意味 |
+|---------|------|
+| `strictNullChecks` | `null` / `undefined` の不正な使用を検出 |
+| `noImplicitAny` | 型推論できない変数に `any` を暗黙的に使うことを禁止 |
+| `strictFunctionTypes` | 関数の引数の型チェックを厳格化 |
+
+---
+
 ## JavaScript との違い まとめ
 
 | | JavaScript | TypeScript |
@@ -204,4 +287,4 @@ A. すべての型を受け入れる型で、TypeScript の型チェックを無
 
 ---
 
-[← STEP 14: Python 基礎](Python) ／ [STEP 16: データベース基礎 →](データベース基礎)
+[← STEP 8: JavaScript 基礎](JavaScript) ／ [STEP 10: ネットワーク基礎 →](ネットワーク基礎)

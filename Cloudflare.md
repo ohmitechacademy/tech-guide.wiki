@@ -97,10 +97,82 @@ Cloudflare Pages でデプロイすると、最初は `xxx.pages.dev` という 
 
 ---
 
+## ビルド失敗時のデバッグ
+
+デプロイが ❌ Failed になったときの調査手順です。
+
+### 1. ビルドログを確認する
+
+1. Deployments タブで赤い **Failed** をクリック
+2. **「View build log」** をクリック
+3. ログを下にスクロールし、赤字のエラーを探す
+
+### 2. よくあるエラーパターン
+
+**型エラー（TypeScript）：**
+```
+error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'
+```
+→ TypeScript の型が合っていません。該当箇所を修正してください。
+
+**モジュールが見つからない：**
+```
+Cannot find module 'astro:content'
+```
+→ `npm install` が必要か、`astro.config.mjs` の設定が間違っています。
+
+**環境変数が未設定：**
+```
+Error: Missing required environment variable: API_KEY
+```
+→ Cloudflare Pages の **Settings → Environment variables** に変数を追加してください。
+
+**ビルドコマンドのエラー：**
+```
+Command 'npm run build' exited with code 1
+```
+→ ローカルで `npm run build` を実行して同じエラーが出るか確認してください。ローカルで再現できればデバッグしやすくなります。
+
+### 3. ローカルでビルドを確認する習慣
+
+push する前にローカルでビルドが通ることを確認すると、Cloudflare 上でのエラーを減らせます。
+
+```bash
+npm run build      # ビルドしてみる
+npm run preview    # ビルド結果をブラウザで確認
+```
+
+---
+
+## 環境変数の設定
+
+本番環境でのみ必要な API キーなどは Cloudflare Pages で管理します。
+
+**設定手順：**
+1. [Cloudflare ダッシュボード](https://dash.cloudflare.com) → Pages プロジェクト
+2. **Settings** タブ → **Environment variables**
+3. **「Add variable」** をクリック
+4. 変数名（例：`API_KEY`）と値を入力 → **「Save」**
+
+**プレビュー環境と本番環境を分けることも可能：**
+
+| 環境 | 用途 |
+|------|------|
+| **Production** | `main` ブランチへのデプロイ（本番サイト） |
+| **Preview** | それ以外のブランチへのデプロイ（確認用） |
+
+コード側では `import.meta.env.変数名` でアクセスします（Astro の場合）。
+
+```js
+const apiKey = import.meta.env.API_KEY;
+```
+
+---
+
 ## よくある疑問
 
 **Q. ビルドが失敗したらどうすれば？**  
-A. Deployments タブでエラーログを確認できます。多くの場合、コードの書き間違いが原因です。ログを見てもわからない場合はチームメンバーに相談しましょう。
+A. 上の「ビルド失敗時のデバッグ」セクションを参照してください。まずビルドログを確認し、ローカルで `npm run build` を試すのが最速の解決方法です。
 
 **Q. 手動でデプロイしたい場合は？**  
 A. Deployments タブの右上に **「Retry deployment」** ボタンがあります。
@@ -114,4 +186,4 @@ A. Deployments タブの右上に **「Retry deployment」** ボタンがあり�
 
 ---
 
-[← STEP 12: Docker](Docker) ／ [STEP 14: Python 基礎 →](Python)
+[← STEP 14: Docker](Docker) ／ [STEP 16: CI/CD →](CI-CD)

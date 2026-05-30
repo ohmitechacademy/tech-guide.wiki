@@ -8,34 +8,34 @@
 
 1. [ターミナル](ターミナル)
 2. [環境構築](環境構築)
-3. [Git](Git)
-4. [GitHub](GitHub)
+3. [Linux 基礎](Linux基礎)
+4. [Git](Git)
+5. [GitHub](GitHub)
 
 ---
 
 **コース 2｜Web と通信の基礎**
 
-5. [HTML / CSS](HTML-CSS)
-6. [Markdown](Markdown)
-7. [JavaScript 基礎](JavaScript)
-8. [ネットワーク基礎](ネットワーク基礎)
-9. [セキュリティ](セキュリティ)
+6. [HTML / CSS](HTML-CSS)
+7. [Markdown](Markdown)
+8. [JavaScript 基礎](JavaScript)
+9. [TypeScript](TypeScript)
+10. [ネットワーク基礎](ネットワーク基礎)
+11. [セキュリティ](セキュリティ)
 
 ---
 
 **コース 3｜ota_hp 実践**
 
-10. [npm / Node.js](npm)
-11. [Astro](Astro)
-12. [Docker](Docker)
-13. [Cloudflare](Cloudflare)
+12. [npm / Node.js](npm)
+13. [Astro](Astro)
+14. [Docker](Docker)
+15. [Cloudflare](Cloudflare)
+16. [CI/CD](CI-CD)
 
 ---
 
 **コース 4｜発展**
 
-14. [Python 基礎](Python)
-15. [TypeScript](TypeScript)
-16. [データベース基礎](データベース基礎)
-17. [Linux 基礎](Linux基礎)
-18. [CI/CD](CI-CD)
+17. [Python 基礎](Python)
+18. [データベース基礎](データベース基礎)

@@ -317,4 +317,4 @@ A. システムの Python 環境にインストールされます。プロジェ
 
 ---
 
-[← STEP 13: Cloudflare](Cloudflare) ／ [STEP 15: TypeScript →](TypeScript)
+[← STEP 16: CI/CD](CI-CD) ／ [STEP 18: データベース基礎 →](データベース基礎)

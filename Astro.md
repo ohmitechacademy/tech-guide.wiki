@@ -120,6 +120,102 @@ import Footer from '../components/Footer.astro';
 
 ---
 
+## レイアウト（共通の枠組み）
+
+複数のページで同じヘッダー・フッター・`<head>` タグを使いたい場合は、**レイアウト**を使います。
+
+```astro
+<!-- src/layouts/BaseLayout.astro -->
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "近江テック・アカデミー公式サイト" } = Astro.props;
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <title>{title} | 近江テック・アカデミー</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <header><!-- 共通ヘッダー --></header>
+
+    <main>
+      <slot />  <!-- ← ここに各ページの内容が挿入される -->
+    </main>
+
+    <footer><!-- 共通フッター --></footer>
+  </body>
+</html>
+```
+
+各ページからレイアウトを使う：
+
+```astro
+<!-- src/pages/about.astro -->
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="会社概要">
+  <h1>会社概要</h1>
+  <p>近江テック・アカデミーについて...</p>
+</BaseLayout>
+```
+
+`<slot />` の位置にページ固有のコンテンツが差し込まれます。
+
+---
+
+## 動的ルーティング
+
+記事ページのように「URL が動的に変わるページ」は、ファイル名を `[slug].astro` のように角括弧で囲むことで実現します。
+
+```
+src/pages/news/[slug].astro
+→ /news/2024-spring-camp
+→ /news/2024-open-campus
+など、すべての記事に対応
+```
+
+### getStaticPaths でページを生成する
+
+静的サイトでは、ビルド時にどの URL のページを生成するかを `getStaticPaths` で明示します。
+
+```astro
+<!-- src/pages/news/[slug].astro -->
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// ビルド時に呼ばれ、生成するURLの一覧を返す
+export async function getStaticPaths() {
+  const allNews = await getCollection('news');
+  return allNews.map((item) => ({
+    params: { slug: item.slug },   // URL の [slug] 部分
+    props: { item },               // ページに渡すデータ
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await item.render();
+---
+
+<BaseLayout title={item.data.title}>
+  <article>
+    <h1>{item.data.title}</h1>
+    <time>{item.data.date}</time>
+    <Content />   <!-- Markdown の本文 -->
+  </article>
+</BaseLayout>
+```
+
+---
+
 ## コンテンツを管理する（お知らせ・ブログなど）
 
 `src/content/` フォルダに Markdown ファイルを置くことで、お知らせや記事を管理できます。
@@ -177,4 +273,4 @@ A. `public/images/` フォルダに置くのが一般的です。`public/` に�
 
 ---
 
-[← STEP 10: npm / Node.js](npm) ／ [STEP 12: Docker →](Docker)
+[← STEP 12: npm / Node.js](npm) ／ [STEP 14: Docker →](Docker)

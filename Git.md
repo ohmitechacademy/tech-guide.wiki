@@ -217,4 +217,4 @@ A. `main` にプッシュする前であれば対処できます。まずチー�
 
 ---
 
-[← STEP 2: 環境構築](環境構築) ／ [STEP 4: GitHub →](GitHub)
+[← STEP 3: Linux 基礎](Linux基礎) ／ [STEP 5: GitHub →](GitHub)

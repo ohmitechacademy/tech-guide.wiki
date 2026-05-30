@@ -184,6 +184,97 @@ steps:
 
 ---
 
+## キャッシュで実行を高速化
+
+`npm install` はパッケージのダウンロードに時間がかかります。キャッシュを使うと2回目以降が大幅に速くなります。
+
+```yaml
+steps:
+  - uses: actions/checkout@v4
+
+  - uses: actions/setup-node@v4
+    with:
+      node-version: '20'
+
+  - name: npm キャッシュを使う
+    uses: actions/cache@v4
+    with:
+      path: ~/.npm
+      key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
+      restore-keys: |
+        ${{ runner.os }}-npm-
+
+  - run: npm install
+  - run: npm run build
+```
+
+`package-lock.json` が変わったときだけ再ダウンロードし、変わっていなければキャッシュを使います。
+
+---
+
+## 複数ジョブの並列実行
+
+別々のジョブは並列で実行されます。lint と build を同時に走らせると時間を節約できます。
+
+```yaml
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install
+      - run: npm run lint
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install
+      - run: npm run build
+
+  # lint と build が通った後にだけ実行するジョブ
+  deploy-check:
+    runs-on: ubuntu-latest
+    needs: [lint, build]   # ← 依存関係を指定
+    steps:
+      - run: echo "lint と build が両方通りました！"
+```
+
+---
+
+## 失敗時に Slack へ通知する
+
+ビルドが失敗したとき、Slack に自動通知できます。
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install
+      - run: npm run build
+
+      - name: 失敗時に Slack 通知
+        if: failure()   # ← 前のステップが失敗したときだけ実行
+        uses: slackapi/slack-github-action@v1
+        with:
+          payload: |
+            {
+              "text": "❌ ビルド失敗: ${{ github.repository }} (${{ github.ref_name }})"
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+```
+
+`if: failure()` のほかに `if: success()` や `if: always()` も使えます。
+
+---
+
 ## Pull Request と CI の連携
 
 CI を設定すると、Pull Request の画面でテスト結果が確認できます。
@@ -223,4 +314,4 @@ A. Cloudflare Pages は CD（デプロイ）を担当し、GitHub Actions は CI
 
 ---
 
-[← STEP 17: Linux 基礎](Linux基礎)
+[← STEP 15: Cloudflare](Cloudflare) ／ [STEP 17: Python 基礎 →](Python)

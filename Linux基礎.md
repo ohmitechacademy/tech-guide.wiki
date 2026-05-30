@@ -181,6 +181,86 @@ ssh-keygen -t ed25519 -C "your@email.com"
 
 ---
 
+## シェルスクリプト
+
+**シェルスクリプト**とは、ターミナルのコマンドをファイルにまとめて自動実行できるようにしたものです。複数のコマンドを順番に実行したり、条件分岐させたりできます。
+
+```bash
+#!/bin/bash
+# ↑ 「これはbashスクリプト」と宣言する1行目（shebang）
+
+# 変数
+DATE=$(date +%Y%m%d)   # 今日の日付（例：20240301）
+BACKUP_DIR="/var/backups"
+
+# echoでメッセージを表示
+echo "バックアップを開始します: $DATE"
+
+# 条件分岐
+if [ -d "$BACKUP_DIR" ]; then
+    echo "バックアップフォルダが存在します"
+else
+    mkdir -p "$BACKUP_DIR"
+    echo "バックアップフォルダを作成しました"
+fi
+
+# 実際のバックアップ処理
+tar -czf "$BACKUP_DIR/backup_$DATE.tar.gz" /var/www/html
+echo "完了しました"
+```
+
+### スクリプトを実行する
+
+```bash
+# 実行権限を付与
+chmod +x backup.sh
+
+# 実行
+./backup.sh
+```
+
+---
+
+## cron（定期実行）
+
+**cron** は、指定した時刻にコマンドやスクリプトを自動実行する仕組みです。バックアップ・ログの掃除・データ取得などの自動化に使います。
+
+### crontab の書き方
+
+```bash
+# crontab を編集（エディタが開く）
+crontab -e
+
+# 現在の設定を確認
+crontab -l
+```
+
+```
+# 書式：分 時 日 月 曜日 コマンド
+# *(アスタリスク) = 「毎」を意味する
+
+# 毎日 2:30 にバックアップ
+30 2 * * * /home/yamada/backup.sh
+
+# 毎時 0 分に実行（毎時）
+0 * * * * /home/yamada/hourly.sh
+
+# 毎週月曜 0:00 に実行
+0 0 * * 1 /home/yamada/weekly.sh
+
+# 毎月 1 日の 3:00 に実行
+0 3 1 * * /home/yamada/monthly.sh
+```
+
+### cron のログを確認する
+
+```bash
+# Ubuntu の場合
+grep CRON /var/log/syslog | tail -20
+```
+
+---
+
 ## Docker との関係
 
 Docker コンテナの中身は Linux です。コンテナ内でシェルを使うと Linux コマンドが使えます。
@@ -218,4 +298,4 @@ A. はい。ルートディレクトリ以下の全ファイルを削除する�
 
 ---
 
-[← STEP 16: データベース基礎](データベース基礎) ／ [STEP 18: CI/CD →](CI-CD)
+[← STEP 2: 環境構築](環境構築) ／ [STEP 4: Git →](Git)

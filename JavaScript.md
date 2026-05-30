@@ -220,6 +220,177 @@ allNews.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 ---
 
+## 配列の便利なメソッド
+
+`.map()` 以外にも、よく使う配列メソッドを覚えておきましょう。
+
+### .filter()：条件に合う要素だけ取り出す
+
+```js
+const scores = [45, 82, 67, 91, 38];
+
+// 70点以上だけ取り出す
+const passed = scores.filter((score) => score >= 70);
+console.log(passed);  // [82, 91]
+
+// Astro での例：公開済み記事だけ表示
+const published = allNews.filter((item) => item.data.published === true);
+```
+
+### .find()：条件に合う最初の要素を1つ取り出す
+
+```js
+const members = [
+  { name: "田中", role: "admin" },
+  { name: "山田", role: "editor" },
+];
+
+const admin = members.find((m) => m.role === "admin");
+console.log(admin.name);  // "田中"
+```
+
+### .reduce()：配列を1つの値にまとめる
+
+```js
+const prices = [500, 1200, 800];
+
+// 合計を計算
+const total = prices.reduce((sum, price) => sum + price, 0);
+console.log(total);  // 2500
+```
+
+---
+
+## 非同期処理（async / await）
+
+データの取得やファイル読み込みなど、**完了まで時間がかかる処理**を扱うときに使います。
+
+> **なぜ必要？**  
+> JavaScript は基本的に上から順に実行されますが、サーバーへのデータ取得など時間のかかる処理を待たずに次の行を実行してしまいます。`async/await` を使うと「この処理が終わるまで待って」と指示できます。
+
+```js
+// async をつけた関数の中で await が使える
+async function fetchNewsData() {
+  const response = await fetch("https://api.example.com/news");
+  const data = await response.json();
+  return data;
+}
+```
+
+Astro のフロントマターでもよく使います。
+
+```astro
+---
+// await を使ってデータを取得してからページを生成する
+import { getCollection } from 'astro:content';
+const allNews = await getCollection('news');
+---
+```
+
+---
+
+## エラーハンドリング（try / catch）
+
+処理が失敗したときに、プログラムが止まらないように対処する仕組みです。
+
+```js
+async function fetchData(url) {
+  try {
+    // 試みる処理
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTPエラー: ${response.status}`);
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    // 失敗したときの処理
+    console.error("データ取得に失敗しました:", error.message);
+    return null;
+  } finally {
+    // 成功・失敗に関わらず必ず実行される
+    console.log("処理完了");
+  }
+}
+```
+
+---
+
+## DOM 操作（ブラウザでのインタラクション）
+
+**DOM**（Document Object Model）とは、ブラウザが HTML を解析して作るデータ構造です。JavaScript から DOM を操作することで、ページの見た目や動作をリアルタイムに変更できます。
+
+> **Astro について：** Astro はビルド時に HTML を生成するため、フロントマター内では DOM 操作はできません。DOM 操作は `<script>` タグ内や、クライアントサイドのコンポーネント（React など）で使います。
+
+### 要素を取得する
+
+```js
+// id で取得（1つ）
+const header = document.getElementById("header");
+
+// セレクターで取得（最初の1つ）
+const button = document.querySelector(".btn-primary");
+
+// セレクターで取得（全部）
+const items = document.querySelectorAll(".nav-item");
+```
+
+### 要素を操作する
+
+```js
+// テキストを変更
+button.textContent = "クリックされました";
+
+// スタイルを変更
+header.style.backgroundColor = "#333";
+
+// クラスを追加・削除
+button.classList.add("active");
+button.classList.remove("hidden");
+button.classList.toggle("open");   // あれば削除、なければ追加
+```
+
+### イベントリスナー
+
+ボタンのクリックや入力など、ユーザーの操作に反応する処理です。
+
+```js
+const button = document.querySelector("#submit-btn");
+
+// クリックされたときの処理
+button.addEventListener("click", () => {
+  console.log("ボタンがクリックされました");
+  button.textContent = "送信済み";
+  button.disabled = true;
+});
+
+// フォームの入力内容を取得
+const input = document.querySelector("#name-input");
+input.addEventListener("input", (event) => {
+  console.log("入力値:", event.target.value);
+});
+```
+
+### Astro での `<script>` タグ
+
+Astro ファイルの中に `<script>` タグを書くと、クライアントサイド（ブラウザ）で実行されます。
+
+```astro
+<button id="toggle-btn">メニューを開く</button>
+<nav id="nav-menu" class="hidden">...</nav>
+
+<script>
+  const btn = document.getElementById("toggle-btn");
+  const nav = document.getElementById("nav-menu");
+
+  btn.addEventListener("click", () => {
+    nav.classList.toggle("hidden");
+  });
+</script>
+```
+
+---
+
 ## よくある疑問
 
 **Q. `console.log()` って何？**  
@@ -240,4 +411,4 @@ A. エラーになります。値を後で変える可能性がある場合は `
 
 ---
 
-[← STEP 6: Markdown](Markdown) ／ [STEP 8: ネットワーク基礎 →](ネットワーク基礎)
+[← STEP 7: Markdown](Markdown) ／ [STEP 9: TypeScript →](TypeScript)
