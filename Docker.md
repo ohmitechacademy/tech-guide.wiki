@@ -1,114 +1,181 @@
 # Docker
 
-## Dockerとは
+## Docker とは
 
-アプリケーションとその実行環境を**コンテナ**としてパッケージ化するツールです。「自分のPCでは動くのに…」という環境差異の問題を解消できます。
+**アプリケーションとその実行環境をまるごとパッケージ化して、どこでも同じように動かせるようにするツール**です。
 
 ---
 
-## なぜDockerを使うか
+## なぜ Docker が必要か
 
-| 課題 | Dockerでの解決 |
-|------|---------------|
-| Node.jsのバージョンがメンバーごとに違う | コンテナ内のバージョンで統一 |
-| 環境構築手順が複雑 | `docker compose up` 一発で起動 |
-| 本番環境との差異 | 同じコンテナイメージを使用 |
+プログラムを動かすには「環境」が必要です。たとえば Node.js のバージョン、インストールされているパッケージ、OS の設定など、様々なものが揃っていないと動きません。
+
+Docker を使わない場合、こんな問題が起きます：
+
+> 「自分の PC では動いたのに、別のメンバーの PC では動かない…」  
+> 「先輩の環境構築手順が長すぎて、どこかでミスった…」
+
+Docker を使うと：
+
+```
+Aさんの Mac でも
+Bさんの Windows でも
+本番サーバーの Linux でも
+→ まったく同じ環境で動く
+```
 
 ---
 
 ## 基本的な用語
 
-| 用語 | 意味 |
-|------|------|
-| イメージ | コンテナの設計図（読み取り専用） |
-| コンテナ | イメージから起動した実行環境 |
-| Dockerfile | イメージのビルド手順を書いたファイル |
-| Docker Compose | 複数コンテナをまとめて管理するツール |
+最初はイメージとコンテナだけ覚えておけば大丈夫です。
 
----
-
-## よく使うコマンド
-
-### Docker Compose（このプロジェクトではこちらを使用）
-
-```bash
-docker compose up        # コンテナを起動
-docker compose up -d     # バックグラウンドで起動
-docker compose down      # コンテナを停止・削除
-docker compose logs -f   # ログをリアルタイムで確認
-```
-
-### コンテナ内での操作
-
-```bash
-docker compose exec web sh   # コンテナ内のシェルに入る
-docker compose exec web npm install  # コンテナ内でコマンドを実行
-```
+| 用語 | 意味 | 例え |
+|------|------|------|
+| **イメージ** | 環境の設計図（テンプレート） | 料理のレシピ |
+| **コンテナ** | イメージから起動した実際の環境 | レシピ通りに作った料理 |
+| **Dockerfile** | イメージを作る手順を書いたファイル | レシピの書き方 |
+| **Docker Compose** | 複数のコンテナをまとめて管理するツール | コース料理のセット |
 
 ---
 
 ## このプロジェクトでの使い方
 
-### 開発環境の起動
+### 開発環境を起動する
 
 ```bash
-# リポジトリをクローン
+# 1. リポジトリをクローン（初回だけ）
 git clone https://github.com/ohmitechacademy/ota_hp.git
 cd ota_hp
 
-# コンテナを起動
+# 2. コンテナを起動
 docker compose up
-
-# ブラウザで http://localhost:4321 を開く
 ```
+
+ターミナルに `http://localhost:4321` と表示されたら、ブラウザでそのアドレスを開いてください。
+
+> **初回は時間がかかることがあります。**  
+> Docker がイメージをダウンロードしているためです。2回目以降は速くなります。
 
 ### 停止する
 
 ```bash
-# 起動中のターミナルで Ctrl + C を押す
-
-# または別のターミナルで
+# ターミナルで Ctrl + C を押す
+# または別のターミナルウィンドウで
 docker compose down
 ```
+
+### バックグラウンドで起動する
+
+ターミナルを占有したくない場合は `-d` オプションをつけます。
+
+```bash
+docker compose up -d
+# → ターミナルを使いながら開発できる
+
+docker compose down
+# → 止めるときはこちら
+```
+
+---
+
+## よく使うコマンド
+
+```bash
+docker compose up          # コンテナを起動（ログをターミナルに表示）
+docker compose up -d       # バックグラウンドで起動
+docker compose down        # コンテナを停止・削除
+docker compose logs -f     # ログをリアルタイムで確認（-d で起動中に使う）
+docker compose restart     # コンテナを再起動
+```
+
+### コンテナの中に入る
+
+何かのコマンドをコンテナ内で直接実行したい場合：
+
+```bash
+docker compose exec web sh
+```
+
+`/app #` のような表示になったらコンテナの中に入れています。  
+`exit` で抜けられます。
 
 ---
 
 ## docker-compose.yml の読み方
 
+プロジェクトのルートにある `docker-compose.yml` ファイルが、コンテナの設定を定義しています。
+
 ```yaml
 services:
-  web:                        # サービス名
-    image: node:20-alpine     # 使用するイメージ
-    working_dir: /app         # 作業ディレクトリ
+  web:                         # ← サービス（コンテナ）の名前
+    image: node:20-alpine      # ← 使用するイメージ（Node.js 20 の軽量版）
+    working_dir: /app          # ← コンテナ内の作業ディレクトリ
     volumes:
-      - .:/app                # ホストのファイルをコンテナにマウント
+      - .:/app                 # ← ローカルのファイルをコンテナと共有
     ports:
-      - "4321:4321"           # ホスト:コンテナ のポートマッピング
-    command: npm run dev      # 起動時に実行するコマンド
+      - "4321:4321"            # ← ホスト:コンテナ のポートマッピング
+    command: npm run dev       # ← 起動時に実行するコマンド
 ```
+
+> **volumes の意味：**  
+> ローカルでファイルを編集すると、コンテナの中にも即座に反映されます。  
+> これによって、コンテナを再起動しなくても変更がブラウザに反映されます。
 
 ---
 
 ## トラブルシューティング
 
-### ポートが使用中のエラー
+### ポートが使用中というエラーが出る
 
 ```
-Error: address already in use
+Error: listen EADDRINUSE: address already in use :::4321
 ```
 
-→ 他のプロセスが同じポートを使っています。`docker compose down` してから再起動してください。
+→ 別のプロセスが同じポートを使っています。  
+まず `docker compose down` してから、もう一度 `docker compose up` してみてください。
 
-### 変更が反映されない
+### 変更がブラウザに反映されない
 
-→ ボリュームマウントが効いていれば自動反映されます。反映されない場合は `docker compose restart` を試してください。
+→ `docker compose restart` を試してください。  
+それでも解決しない場合は `docker compose down` してから `docker compose up` で再起動します。
 
-### パッケージを追加した後
+### パッケージを追加した場合
+
+`package.json` に変更があった場合は、コンテナを再ビルドする必要があります。
 
 ```bash
-# コンテナ内でインストール
-docker compose exec web npm install <パッケージ名>
+docker compose down
+docker compose up --build
 ```
+
+---
+
+## Docker をインストールする
+
+まだインストールしていない場合は **Docker Desktop** を使うのが簡単です。
+
+1. [Docker Desktop の公式サイト](https://www.docker.com/products/docker-desktop/) にアクセス
+2. 自分の OS（Mac / Windows）に合ったものをダウンロード
+3. インストールして起動する
+4. インストール確認：
+
+```bash
+docker --version
+docker compose version
+```
+
+バージョンが表示されれば OK です。
+
+---
+
+## よくある疑問
+
+**Q. Docker を使わずに直接 `npm run dev` ではダメ？**  
+A. Node.js が PC にインストールされていれば動きます。ただし、Node.js のバージョンや環境の違いで動かないことがあるため、チームでは Docker を使うことを推奨しています。
+
+**Q. コンテナを消したらファイルも消える？**  
+A. `volumes` の設定により、ローカルのファイルとコンテナが同期されています。コンテナを削除してもローカルのファイルは消えません。
 
 ---
 

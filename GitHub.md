@@ -2,77 +2,135 @@
 
 ## GitHubとは
 
-Gitリポジトリをクラウド上でホスティングするサービスです。チームでのコード共有・レビュー・デプロイの自動化などができます。
+**Git で管理しているファイルをインターネット上に保存・共有できるサービス**です。
+
+Git がローカル（自分の PC）でのバージョン管理ツールだとすると、GitHub はその保存場所をクラウドに用意してくれるサービスです。
+
+> **Google ドライブで例えると：**  
+> 自分のPC上のファイルを Google ドライブに保存すると、他の人と共有できますよね。  
+> GitHub はコードやテキストファイルに特化した「Google ドライブ」のようなものです。
+
+主な機能：
+- コードをオンラインで保存・共有する
+- 変更内容をチームでレビューする（**Pull Request**）
+- 変更をきっかけに自動でサイトを更新する
 
 ---
 
-## リポジトリの操作
+## 画面の見方
 
-### クローン（初回取得）
+GitHubのリポジトリページには、主に以下のタブがあります。
+
+| タブ | 内容 |
+|------|------|
+| **Code** | ファイルの一覧・内容の閲覧 |
+| **Issues** | バグ報告・タスク管理 |
+| **Pull requests** | 変更のレビュー・マージ |
+| **Actions** | 自動処理（CI/CD）の実行状況 |
+| **Settings** | リポジトリの設定 |
+
+---
+
+## リポジトリのクローン（初回だけ）
+
+**クローン**とは、GitHub 上のリポジトリを自分の PC にまるごとコピーすることです。
 
 ```bash
 git clone https://github.com/ohmitechacademy/ota_hp.git
-cd ota_hp
 ```
 
-### Pull Request（PR）の流れ
+このコマンドを実行すると、`ota_hp` というフォルダが作られ、中にすべてのファイルが入ります。
 
-1. 作業ブランチを作成してコミット・プッシュ
-2. GitHub上で **「Compare & pull request」** をクリック
-3. 変更内容を説明して **「Create pull request」**
-4. レビュー・承認後に **「Merge pull request」**
+---
+
+## Pull Request とは
+
+**Pull Request（PR）** は、「自分が加えた変更を、チームに確認してもらってからメインのブランチに取り込む」ための仕組みです。
+
+直接 `main` ブランチを変更するのではなく、一度 PR を通すことで：
+- 誰かに確認してもらえる（レビュー）
+- ミスを防げる
+- 変更の記録が残る
+
+### Pull Request の流れ
+
+```
+① feature ブランチで作業・コミット・プッシュ
+      ↓
+② GitHub で Pull Request を作成
+      ↓
+③ チームメンバーがコードを確認（レビュー）
+      ↓
+④ 問題なければ「Merge」して main に取り込む
+      ↓
+⑤ Cloudflare Pages が自動でサイトを更新
+```
+
+### Pull Request の作り方
+
+1. `git push` でブランチを GitHub にアップロードする
+2. GitHub のリポジトリページを開くと、黄色いバナーで **「Compare & pull request」** ボタンが表示される
+3. クリックして変更内容の説明を書く
+4. **「Create pull request」** をクリック
+
+レビュアーがコメントや承認をしたら **「Merge pull request」** → **「Confirm merge」** でマージ完了です。
 
 ---
 
 ## GitHub Pages
 
-リポジトリのファイルをそのまま静的サイトとして公開できる機能です。
+リポジトリのファイルをそのまま静的サイトとして無料で公開できる機能です。
+
+> このプロジェクトでは **Cloudflare Pages** を使っているため、GitHub Pages は使っていません。  
+> 仕組みは似ているので参考として知っておいてください。
 
 ### 設定方法
 
 1. リポジトリの **Settings** → **Pages** を開く
-2. **Source** で公開するブランチ（例：`main`）とフォルダ（`/ (root)` または `/docs`）を選択
-3. **Save** → 数分後に `https://<org>.github.io/<repo>/` で公開
-
-> このプロジェクトでは Cloudflare Pages を使用しているため GitHub Pages は使いません。
+2. **Branch** で `main` を選択して **Save**
+3. 数分後に `https://ohmitechacademy.github.io/ota_hp/` で公開される
 
 ---
 
 ## GitHub Wiki
 
-リポジトリに紐づいたドキュメントサイトを作れる機能です。このページ自体がそれにあたります。
+リポジトリに紐づいたドキュメントサイトを作れる機能です。今あなたが読んでいるこのページがまさに GitHub Wiki です。
 
-### Wiki ページの編集方法
+Markdown（`#` で見出し、`**` で太字など）という書式でページを書きます。
 
-**Web UI から編集する場合：**
-1. Wiki ページ右上の **「Edit」** をクリック
-2. Markdown で内容を編集
-3. **「Save Page」** をクリック
+### Web ブラウザから編集する方法
 
-**Git から編集する場合：**
+1. Wiki のページを開く
+2. 右上の **「Edit」** をクリック
+3. テキストを編集する
+4. **「Save Page」** をクリック
+
+### ターミナルから編集する方法
+
 ```bash
+# Wiki リポジトリをクローン（初回だけ）
 git clone https://github.com/ohmitechacademy/tech-guide.wiki.git
 cd tech-guide.wiki
-# ファイルを編集
+
+# ファイルを編集後
 git add .
-git commit -m "ページを更新"
+git commit -m "Git ページの内容を追記"
 git push origin master
 ```
 
 ---
 
-## よく使う画面
+## よくある疑問
 
-| 画面 | 場所 | 用途 |
-|------|------|------|
-| Code | リポジトリトップ | ファイルの閲覧・ダウンロード |
-| Pull requests | PRタブ | コードレビュー・マージ |
-| Actions | Actionsタブ | CI/CD の実行状況確認 |
-| Settings | Settingsタブ | リポジトリ設定 |
+**Q. GitHub と Git は別物？**  
+A. はい。Git はツール（バージョン管理の仕組み）、GitHub はサービス（Gitリポジトリのホスティングサービス）です。Git は GitHub がなくても使えます。
+
+**Q. アカウントが必要？**  
+A. 読むだけなら不要です。コードのプッシュや PR の作成にはアカウントが必要です。
 
 ---
 
 ## 関連ページ
 
 - [Git](Git) — バージョン管理の基礎
-- [Cloudflare](Cloudflare) — デプロイ先の設定
+- [Cloudflare](Cloudflare) — マージ後の自動デプロイ
