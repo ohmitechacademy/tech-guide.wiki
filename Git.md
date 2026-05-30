@@ -173,12 +173,115 @@ git push origin feature/update-top-page
 
 ---
 
+## ブランチ戦略
+
+チームで Git を使うとき、「どのようなブランチを作り、どう運用するか」のルールを **ブランチ戦略** と呼びます。代表的な2つを紹介します。
+
+---
+
+### GitHub Flow（このプロジェクトで採用）
+
+**シンプルで小規模チームに向いている**戦略です。
+
+```
+main ─────────────────────────────── 本番（常にデプロイ可能な状態）
+  │
+  ├── feature/add-news ──→ PR → main にマージ
+  └── fix/header-bug   ──→ PR → main にマージ
+```
+
+**ルール：**
+- `main` は常にデプロイできる状態を保つ
+- 作業は必ず feature ブランチで行い、PR 経由でマージする
+- `main` への直接 push は禁止
+
+---
+
+### Git Flow（大規模プロジェクト向け）
+
+複数の安定バージョンを並行管理する場合に使います。`ota_hp` では不要ですが、知識として覚えておきましょう。
+
+```
+main     ─────────────────── 本番リリース済みのみ
+develop  ────────────────── 開発中の統合ブランチ
+  │
+  ├── feature/xxx ──→ develop にマージ
+  ├── release/1.2 ──→ テスト後に main + develop にマージ
+  └── hotfix/urgent ──→ main + develop に緊急マージ
+```
+
+---
+
+## ブランチ命名規則
+
+ブランチ名は `種別/作業内容` の形式で統一します。
+
+| 種別 | 用途 | 例 |
+|------|------|-----|
+| `feature/` | 新機能の追加 | `feature/add-news-page` |
+| `fix/` | バグ修正 | `fix/header-layout` |
+| `hotfix/` | 本番の緊急修正 | `hotfix/broken-link` |
+| `docs/` | ドキュメント・文章のみの変更 | `docs/update-readme` |
+| `refactor/` | 機能を変えないコードの整理 | `refactor/cleanup-styles` |
+| `chore/` | ツール設定・依存関係の更新 | `chore/update-astro` |
+
+**命名のコツ：**
+- 小文字・ハイフン区切りで統一（スペース・アンダースコアは使わない）
+- 何をするブランチか一目でわかる名前にする
+- 長くなりすぎない（3〜5単語程度）
+
+---
+
+## コミットメッセージの書き方
+
+良いコミットメッセージは「なぜこの変更をしたか」が伝わります。
+
+### 基本ルール
+
+```
+種別: 変更内容の要約（50文字以内）
+
+（任意）詳細な説明
+なぜこの変更が必要だったかを書く。
+```
+
+### 種別プレフィックス
+
+| 種別 | 用途 |
+|------|------|
+| `feat:` | 新機能の追加 |
+| `fix:` | バグ修正 |
+| `docs:` | ドキュメントのみの変更 |
+| `style:` | コードの動作に影響しない変更（空白・整形など） |
+| `refactor:` | バグ修正でも機能追加でもないコード変更 |
+| `chore:` | ビルドや設定ファイルの変更 |
+
+**例：**
+
+```bash
+# 良い例
+git commit -m "feat: トップページにお知らせセクションを追加"
+git commit -m "fix: モバイルでヘッダーが崩れる問題を修正"
+git commit -m "docs: 環境構築手順にWSL2の説明を追記"
+git commit -m "chore: Astro を 4.0 から 4.5 にアップデート"
+
+# 悪い例
+git commit -m "修正"           # 何を修正したか不明
+git commit -m "いろいろ変更"   # 粒度が大きすぎる
+git commit -m "WIP"            # 未完成のままコミットしない
+```
+
+> **コミットの粒度：** 「一つのこと」が完了したらコミットします。複数の変更を1コミットに詰め込むと、後で問題箇所を特定しにくくなります。
+
+---
+
 ## このプロジェクトのルール
 
 | ブランチ | 役割 |
 |----------|------|
 | `main` | 本番サイトに反映される。直接編集しない |
 | `feature/xxx` | 機能追加・修正作業はここで行う |
+| `fix/xxx` | バグ修正はここで行う |
 
 ### 基本的な作業フロー
 
@@ -186,17 +289,21 @@ git push origin feature/update-top-page
 # 1. 最新の状態を取得
 git pull origin main
 
-# 2. 作業ブランチを作成
-git switch -c feature/作業内容
+# 2. 作業ブランチを作成（種別/内容 の形式で）
+git switch -c feature/add-news-section
 
-# 3. ファイルを編集し、コミット
-git add .
-git commit -m "変更内容を説明するメッセージ"
+# 3. ファイルを編集し、適切な粒度でコミット
+git add src/pages/index.astro
+git commit -m "feat: トップページにお知らせセクションを追加"
 
-# 4. GitHub にプッシュ
-git push origin feature/作業内容
+# 4. さらに変更があればコミットを重ねる
+git add src/components/NewsCard.astro
+git commit -m "feat: お知らせカードコンポーネントを作成"
 
-# 5. GitHub で Pull Request を作成（次のページへ）
+# 5. GitHub にプッシュ
+git push origin feature/add-news-section
+
+# 6. GitHub で Pull Request を作成（次のページへ）
 ```
 
 ---
