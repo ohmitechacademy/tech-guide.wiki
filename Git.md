@@ -214,3 +214,7 @@ A. `main` にプッシュする前であれば対処できます。まずチー�
 ## 関連ページ
 
 - [GitHub](GitHub) — リモートリポジトリの管理・Pull Request
+
+---
+
+[← STEP 2: 環境構築](環境構築) ／ [STEP 4: GitHub →](GitHub)

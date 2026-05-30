@@ -229,3 +229,7 @@ git commit -m "変更内容"
 
 - [GitHub](GitHub) — Wiki ページの編集方法
 - [Astro](Astro) — コンテンツ管理（Markdown でお知らせを書く）
+
+---
+
+[← STEP 5: HTML / CSS](HTML-CSS) ／ [STEP 7: npm / Node.js →](npm)

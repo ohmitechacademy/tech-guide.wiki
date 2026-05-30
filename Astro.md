@@ -174,3 +174,7 @@ A. `public/images/` フォルダに置くのが一般的です。`public/` に�
 - [HTML / CSS](HTML-CSS) — テンプレート内で使う基礎知識
 - [Docker](Docker) — ローカル開発環境の構築
 - [Cloudflare](Cloudflare) — ビルド・デプロイの仕組み
+
+---
+
+[← STEP 8: JavaScript 基礎](JavaScript) ／ [STEP 10: Docker →](Docker)

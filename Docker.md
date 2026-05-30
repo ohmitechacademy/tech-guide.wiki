@@ -182,3 +182,7 @@ A. `volumes` の設定により、ローカルのファイルとコンテナが�
 ## 関連ページ
 
 - [Astro](Astro) — ローカルで起動するフレームワーク
+
+---
+
+[← STEP 9: Astro](Astro) ／ [STEP 11: Cloudflare →](Cloudflare)

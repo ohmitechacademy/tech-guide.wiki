@@ -111,3 +111,7 @@ A. Deployments タブの右上に **「Retry deployment」** ボタンがあり�
 
 - [GitHub](GitHub) — マージの操作方法
 - [Astro](Astro) — ビルドされるサイトのフレームワーク
+
+---
+
+[← STEP 10: Docker](Docker)

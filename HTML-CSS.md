@@ -292,3 +292,7 @@ A. 16進数のカラーコードです。`#RRGGBB`（赤・緑・青）の形式
 ## 関連ページ
 
 - [Astro](Astro) — HTML/CSS を使うフレームワーク
+
+---
+
+[← STEP 4: GitHub](GitHub) ／ [STEP 6: Markdown →](Markdown)
