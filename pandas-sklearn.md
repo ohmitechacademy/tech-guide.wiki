@@ -137,6 +137,8 @@ scaler = joblib.load("scaler.pkl")
 
 ### パイプライン化（本番コードの作法）
 
+> **データリークとは：** テストデータの情報が訓練に混入してしまう問題です。よくある例が「`fit_transform` をテストデータにも使う」こと。StandardScaler を例にすると、`fit` はデータ全体の平均・標準偏差を学習します。テストデータで `fit` すると「本来知るべきでない情報」がモデルに漏れ、評価指標が過楽観になります。正しくは `X_train` でのみ `fit` し、`X_test` には `transform` だけ適用します。Pipeline はこの手順を強制するため、データリークを防ぎやすくなります。
+
 ```python
 from sklearn.pipeline import Pipeline
 

@@ -24,9 +24,15 @@ DS の文脈では「訓練したモデルをAPIとして公開する」のが�
 pip3 install fastapi uvicorn
 ```
 
-> **uvicorn** は FastAPI アプリを動かすための ASGI サーバーです。
+> **uvicorn** は FastAPI アプリを動かすための ASGI サーバーです。**ASGI**（Asynchronous Server Gateway Interface）とは、Python の Web アプリとサーバーをつなぐ非同期対応の規格です。古い規格 WSGI の後継で、`async/await` を使った高速な処理が可能です。
 
 ---
+
+## エンドポイントとは
+
+**API に対してリクエストを送る「窓口」のURL**のことです。`/users` や `/predict` など、用途ごとに異なる URL（エンドポイント）を定義します。
+
+FastAPI では `@app.get("/url")` のようなデコレーターで、URL とそれを処理する関数を紐づけます。
 
 ## 最初の API
 
@@ -94,6 +100,8 @@ def delete_item(index: int):
 ---
 
 ## Pydantic モデル（型の自動検証）
+
+> **バリデーションとは：** 受け取ったデータが正しい形式・範囲かをチェックすることです。例えば「年齢は整数でなければならない」「メールアドレスは @ を含む」などのルールを自動で検証します。不正なデータが来ると 422 エラーを返し、処理を続けません。
 
 Pydantic を使うと、リクエストのデータを型で検証できます。
 

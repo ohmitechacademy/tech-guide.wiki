@@ -175,6 +175,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 記事ページのように「URL が動的に変わるページ」は、ファイル名を `[slug].astro` のように角括弧で囲むことで実現します。
 
+> **slug とは：** URL に使われる記事の識別子です。`/news/2024-spring-camp` の `2024-spring-camp` の部分がスラッグです。スペースや日本語を含まず、ハイフン区切りの短い文字列で表現します。
+
 ```
 src/pages/news/[slug].astro
 → /news/2024-spring-camp
@@ -183,6 +185,8 @@ src/pages/news/[slug].astro
 ```
 
 ### getStaticPaths でページを生成する
+
+> **静的サイト生成（SSG：Static Site Generation）とは：** サーバーにアクセスするたびにページを作るのではなく、**ビルド時に全ページの HTML をあらかじめ生成しておく**方式です。生成済みの HTML をそのまま返すだけなので表示が速く、サーバーの負荷も小さいのが特徴です。Astro はデフォルトで SSG を採用しています。
 
 静的サイトでは、ビルド時にどの URL のページを生成するかを `getStaticPaths` で明示します。
 
