@@ -56,17 +56,17 @@ JavaScript・TypeScript のページには **「Python で言うと…」** ボ�
 | STEP 5 | [GitHub](GitHub) | 必須 |
 | STEP 6 | [ネットワーク基礎](ネットワーク基礎) | 必須 |
 | STEP 14 | [Docker](Docker) | 必須 |
-| STEP 17 | [Python 基礎](Python) | 必須 |
-| STEP 19 | [Streamlit](Streamlit) | まずここで動かす |
-| STEP 20 | [Python × Web API（FastAPI）](FastAPI) | 必須 |
-| STEP 21 | [機械学習モデルのデプロイ](MLデプロイ) | 必須 |
+| STEP 18 | [Python 基礎](Python) | 必須 |
+| STEP 22 | [Streamlit](Streamlit) | まずここで動かす |
+| STEP 23 | [Python × Web API（FastAPI）](FastAPI) | 必須 |
+| STEP 24 | [機械学習モデルのデプロイ](MLデプロイ) | 必須 |
 
 > **推奨の進め方：** Streamlit で素早くデモを作り、公開が必要になったら FastAPI → Docker → デプロイの順に進む
 
 ---
 
 ### ルート C｜Web・インフラを体系的に理解したい
-**STEP 1 → 22 を順番に読む（全 22 ページ）**
+**STEP 1 → 25 を順番に読む（全 25 ページ）**
 
 コース 1 から順番に読み進めることで、インフラ → Web → DS×Web の全体像が繋がります。
 

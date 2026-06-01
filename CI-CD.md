@@ -331,4 +331,4 @@ A. Cloudflare Pages は CD（デプロイ）を担当し、GitHub Actions は CI
 
 ---
 
-← [STEP 15 Cloudflare](Cloudflare) ｜ [ホーム](Home) ｜ [STEP 17 Python 基礎](Python) →
+← [STEP 15 Cloudflare](Cloudflare) ｜ [ホーム](Home) ｜ [STEP 17 テスト方法論](テスト方法論) →

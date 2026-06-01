@@ -15,10 +15,10 @@ DS の文脈では「訓練したモデルを API として公開する」のが
 
 ## FastAPI とは
 
+**Python で REST API を作るためのフレームワーク** です。Python の型ヒントを活用した自動ドキュメント生成と高速な動作が特徴です。
+
 > **情報工学メモ：REST とは何か（ステートレス、リソース指向、HTTP メソッドとの対応）**  
 > **REST**（Representational State Transfer）は Web API の設計スタイルの一つです。主な原則は以下の 3 つです。① **リソース指向** ：操作対象を URL で表現します（例：`/users/1` はユーザー ID=1 のリソース）。② **HTTP メソッドで操作を表現** ：取得は `GET`、作成は `POST`、更新は `PUT/PATCH`、削除は `DELETE` と役割を分担します。③ **ステートレス** ：各リクエストはそれだけで完結し、サーバー側はセッション情報を保持しません（認証情報などはリクエストごとに送ります）。これにより、サーバーをスケールアウト（複数台に増やす）しやすくなります。FastAPI はこの REST の原則に沿って API を作るフレームワークです。
-
-**Python で REST API を作るためのフレームワーク** です。Python の型ヒントを活用した自動ドキュメント生成と高速な動作が特徴です。
 
 ```bash
 pip3 install fastapi uvicorn
@@ -262,4 +262,4 @@ A. FastAPI には OAuth2・JWT 認証のサポートが組み込まれていま�
 
 ---
 
-← [STEP 19 Streamlit](Streamlit) ｜ [ホーム](Home) ｜ [STEP 21 機械学習モデルのデプロイ](MLデプロイ) →
+← [STEP 22 Streamlit](Streamlit) ｜ [ホーム](Home) ｜ [STEP 24 機械学習モデルのデプロイ](MLデプロイ) →

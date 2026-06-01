@@ -677,4 +677,4 @@ A. 変更する可能性があるならリスト、変更しないならタプ�
 
 ---
 
-← [STEP 16 CI/CD](CI-CD) ｜ [ホーム](Home) ｜ [STEP 18 pandas / scikit-learn](pandas-sklearn) →
+← [STEP 17 テスト方法論](テスト方法論) ｜ [ホーム](Home) ｜ [STEP 19 関数型プログラミング](関数型プログラミング) →

@@ -298,9 +298,4 @@ A. `public/images/` フォルダに置くのが一般的です。`public/` に�
 
 ---
 
-[← STEP 12: npm / Node.js](npm) ／ [STEP 14: Docker →](Docker)
-
-
----
-
 ← [STEP 12 npm / Node.js](npm) ｜ [ホーム](Home) ｜ [STEP 14 Docker](Docker) →

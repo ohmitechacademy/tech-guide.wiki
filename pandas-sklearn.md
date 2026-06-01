@@ -241,9 +241,4 @@ fig_json = fig.to_json()
 
 ---
 
-[← STEP 17: Python 基礎](Python) ／ [STEP 19: Streamlit →](Streamlit)
-
-
----
-
-← [STEP 17 Python 基礎](Python) ｜ [ホーム](Home) ｜ [STEP 19 Streamlit](Streamlit) →
+← [STEP 20 正規表現](正規表現) ｜ [ホーム](Home) ｜ [STEP 22 Streamlit](Streamlit) →
