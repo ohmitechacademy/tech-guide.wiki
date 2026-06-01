@@ -115,18 +115,16 @@ JavaScript.md（冒頭の Astro 依存を排除）、Python.md（入門向け全
 
 ## 未完了・優先度中
 
-### コース 6 新規ページの内容充実
+### ~~コース 6 新規ページの内容充実~~（2026-06-01 完了）
 
-以下のページは最低限の内容が入っているが、さらに充実させると良い：
+- ~~教師あり学習.md~~：SVM 概念説明（マージン最大化・カーネルトリック）大幅拡充、LightGBM 追加（leaf-wise・GOSS の説明、XGBoost との比較表）
+- ~~モデル評価-チューニング.md~~：混同行列の概念説明、各指標の「なぜ」拡充、Optuna pruning・可視化・進め方ガイド追加
+- ~~NLP 基礎.md~~：spaCy セクション追加（形態素解析・固有表現認識・係り受け解析）、日本語 NER 実践例追加
+- ~~LLM 活用入門.md~~：Tool Use（Function Calling）フルループ実装を追加
 
-- **教師あり学習.md**：SVM の説明が薄い。LightGBM の追加を検討
-- **モデル評価-チューニング.md**：`optuna` の sweep 例をもっと具体的に
-- **NLP 基礎.md**：spaCy の使い方を追加。日本語固有表現認識の例を追加
-- **LLM 活用入門.md**：Function Calling（Tool Use）の実装例を追加
+### ~~FastAPI.md と WebAPI 設計ページのリンク補完~~（2026-06-01 完了）
 
-### FastAPI.md と WebAPI 設計ページのリンク補完
-
-FastAPI ページの「REST とは」説明から WebAPI設計.md（STEP 53）への参照リンクを追加するとよい。
+~~FastAPI ページの「REST とは」説明から WebAPI設計.md（STEP 53）への参照リンクを追加~~
 
 ---
 
