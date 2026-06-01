@@ -1,30 +1,30 @@
 # 機械学習モデルのデプロイ
 
-## デプロイとは（ML文脈で）
+## デプロイとは（ML 文脈で）
 
 **訓練したモデルを、他のシステムやユーザーが使えるサービスとして公開すること** です。
 
 Jupyter Notebook でモデルを作っただけでは、あなただけしか使えません。デプロイすることで：
-- Web アプリケーションから予測を取得できる
-- スマートフォンアプリから呼び出せる
-- 定期バッチ処理に組み込める
+- Web アプリケーションから予測を取得できます
+- スマートフォンアプリから呼び出せます
+- 定期バッチ処理に組み込めます
 
 ---
 
 ## デプロイの全体像
 
 ```
-① モデルを訓練・評価する（Jupyter / Python スクリプト）
+① モデルを訓練・評価します（Jupyter / Python スクリプト）
       ↓
-② モデルをファイルに保存する（joblib）
+② モデルをファイルに保存します（joblib）
       ↓
-③ FastAPI で予測エンドポイントを作る
+③ FastAPI で予測エンドポイントを作ります
       ↓
-④ Docker でコンテナ化する
+④ Docker でコンテナ化します
       ↓
-⑤ クラウドサービスにデプロイする
+⑤ クラウドサービスにデプロイします
       ↓
-⑥ 監視・更新
+⑥ 監視・更新します
 ```
 
 ---
@@ -50,7 +50,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y
 )
 
-# パイプラインで前処理とモデルを一体化（本番で前処理を忘れない）
+# パイプラインで前処理とモデルを一体化します（本番で前処理を忘れません）
 pipeline = Pipeline([
     ("scaler", StandardScaler()),
     ("model", GradientBoostingClassifier(n_estimators=100, random_state=42)),
@@ -58,11 +58,11 @@ pipeline = Pipeline([
 
 pipeline.fit(X_train, y_train)
 
-# 評価
+# 評価します
 y_pred = pipeline.predict(X_test)
 print(classification_report(y_test, y_pred))
 
-# 保存
+# 保存します
 joblib.dump(pipeline, "model/pipeline.pkl")
 print("モデルを保存しました")
 ```
@@ -81,7 +81,7 @@ from pathlib import Path
 
 app = FastAPI(title="予測 API", version="1.0.0")
 
-# 起動時にモデルを読み込む（リクエストごとに読み込まないようにする）
+# 起動時にモデルを読み込みます（リクエストごとに読み込まないようにします）
 MODEL_PATH = Path("model/pipeline.pkl")
 pipeline = joblib.load(MODEL_PATH)
 
@@ -153,11 +153,11 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# 依存パッケージのインストール（キャッシュを効かせるため先に行う）
+# 依存パッケージのインストール（キャッシュを効かせるため先に行います）
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# アプリとモデルをコピー
+# アプリとモデルをコピーします
 COPY app/ ./app/
 COPY model/ ./model/
 
@@ -183,13 +183,13 @@ curl -X POST http://localhost:8000/predict \
 
 ### 方法 A：Render（無料枠あり・簡単）
 
-1. [render.com](https://render.com) にアカウント作成
-2. **New** → **Web Service** → GitHub リポジトリを連携
+1. [render.com](https://render.com) にアカウントを作成します
+2. **New** → **Web Service** → GitHub リポジトリを連携します
 3. 設定：
    - **Environment** : Docker
-   - **Build Command** : （Dockerfile があれば自動検出）
-4. **Create Web Service** → 数分でデプロイ完了
-5. `https://your-service.onrender.com/predict` でアクセス可能
+   - **Build Command** : （Dockerfile があれば自動検出されます）
+4. **Create Web Service** → 数分でデプロイが完了します
+5. `https://your-service.onrender.com/predict` でアクセスできます
 
 ### 方法 B：Fly.io（無料枠あり・高性能）
 
@@ -199,14 +199,14 @@ brew install flyctl
 
 # アプリの初期化とデプロイ
 fly auth login
-fly launch          # アプリを作成（Dockerfile を自動認識）
-fly deploy          # デプロイ
+fly launch          # アプリを作成します（Dockerfile を自動認識します）
+fly deploy          # デプロイします
 ```
 
 ### 方法 C：Google Cloud Run（本番向け・スケーラブル）
 
 ```bash
-# Google Cloud CLI でデプロイ
+# Google Cloud CLI でデプロイします
 gcloud run deploy ml-api \
   --source . \
   --region asia-northeast1 \
@@ -223,7 +223,7 @@ gcloud run deploy ml-api \
 import joblib
 from datetime import datetime
 
-# バージョン情報を含めて保存
+# バージョン情報を含めて保存します
 metadata = {
     "version": "1.2.0",
     "trained_at": datetime.now().isoformat(),
@@ -235,7 +235,7 @@ joblib.dump({"pipeline": pipeline, "metadata": metadata}, "model/pipeline_v1.2.0
 ```
 
 ```python
-# API でバージョン情報を返す
+# API でバージョン情報を返します
 @app.get("/model/info")
 def model_info():
     return model_data["metadata"]
@@ -252,7 +252,7 @@ def model_info():
 訓練時のデータ分布と本番データの分布がずれてくる現象です。
 
 ```python
-# 予測ログを記録する仕組みを組み込む
+# 予測ログを記録する仕組みを組み込みます
 import json
 from datetime import datetime
 
@@ -260,7 +260,7 @@ from datetime import datetime
 def predict(request: PredictionRequest):
     prediction = pipeline.predict([features])[0]
 
-    # ログを保存（後でドリフト分析に使う）
+    # ログを保存します（後でドリフト分析に使います）
     log = {
         "timestamp": datetime.now().isoformat(),
         "input": request.dict(),
@@ -285,7 +285,7 @@ A. できません。Notebook は開発ツールであり、Web サーバーで�
 A. tree 系モデル（GradientBoosting, RandomForest）はサイズが大きくなりがちです。軽量化の選択肢：① `n_estimators` を減らす、② `max_depth` を制限する、③ LightGBM/XGBoost を使う（より小さい）。
 
 **Q. 予測が遅い**  
-A. sklearn の推論は基本的に高速ですが、バッチ予測（複数サンプルをまとめて予測）で効率化できます。また、モデルをサーバー起動時に1回だけ読み込む（ページのコード例の通り）ようにしてください。
+A. sklearn の推論は基本的に高速ですが、バッチ予測（複数サンプルをまとめて予測）で効率化できます。また、モデルをサーバー起動時に 1 回だけ読み込む（コード例の通り）ようにしてください。
 
 ---
 
@@ -293,13 +293,8 @@ A. sklearn の推論は基本的に高速ですが、バッチ予測（複数サ
 
 - [Python × Web API（FastAPI）](FastAPI) — API の作り方の基礎
 - [Docker](Docker) — コンテナ化の詳細
-- [Cloudflare](Cloudflare) — 静的サイトのデプロイ（ML APIとの連携）
+- [Cloudflare](Cloudflare) — 静的サイトのデプロイ（ML API との連携）
 - [CI/CD](CI-CD) — モデル更新の自動化
-
----
-
-[← STEP 20: Python × Web API（FastAPI）](FastAPI) ／ [STEP 22: データベース × Web →](データベース-Web)
-
 
 ---
 

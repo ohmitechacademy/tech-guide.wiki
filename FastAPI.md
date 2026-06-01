@@ -2,21 +2,21 @@
 
 ## Web API とは
 
-**Web API** （Application Programming Interface）とは、プログラムからHTTPで呼び出せるインターフェースです。
+**Web API** （Application Programming Interface）とは、プログラムから HTTP で呼び出せるインターフェースです。
 
 たとえば：
 - 天気アプリが気象データを取得する仕組み
 - フロントエンド（Astro）がデータをサーバーから取得する仕組み
 - scikit-learn モデルに予測をリクエストする仕組み
 
-DS の文脈では「訓練したモデルをAPIとして公開する」のが典型的な使い方です。
+DS の文脈では「訓練したモデルを API として公開する」のが典型的な使い方です。
 
 ---
 
 ## FastAPI とは
 
 > **情報工学メモ：REST とは何か（ステートレス、リソース指向、HTTP メソッドとの対応）**  
-> **REST** （Representational State Transfer）は Web API の設計スタイルの一つです。主な原則は以下の3つです。① **リソース指向** ：操作対象を URL で表現する（例：`/users/1` はユーザーID=1のリソース）。② **HTTP メソッドで操作を表現** ：取得は `GET`、作成は `POST`、更新は `PUT/PATCH`、削除は `DELETE` と役割を分担する。③ **ステートレス** ：各リクエストはそれだけで完結し、サーバー側はセッション情報を保持しない（認証情報などはリクエストごとに送る）。これにより、サーバーをスケールアウト（複数台に増やす）しやすくなります。FastAPI はこの REST の原則に沿って API を作るフレームワークです。
+> **REST**（Representational State Transfer）は Web API の設計スタイルの一つです。主な原則は以下の 3 つです。① **リソース指向** ：操作対象を URL で表現します（例：`/users/1` はユーザー ID=1 のリソース）。② **HTTP メソッドで操作を表現** ：取得は `GET`、作成は `POST`、更新は `PUT/PATCH`、削除は `DELETE` と役割を分担します。③ **ステートレス** ：各リクエストはそれだけで完結し、サーバー側はセッション情報を保持しません（認証情報などはリクエストごとに送ります）。これにより、サーバーをスケールアウト（複数台に増やす）しやすくなります。FastAPI はこの REST の原則に沿って API を作るフレームワークです。
 
 **Python で REST API を作るためのフレームワーク** です。Python の型ヒントを活用した自動ドキュメント生成と高速な動作が特徴です。
 
@@ -30,7 +30,7 @@ pip3 install fastapi uvicorn
 
 ## エンドポイントとは
 
-**API に対してリクエストを送る「窓口」のURL**のことです。`/users` や `/predict` など、用途ごとに異なる URL（エンドポイント）を定義します。
+**API に対してリクエストを送る「窓口」の URL** のことです。`/users` や `/predict` など、用途ごとに異なる URL（エンドポイント）を定義します。
 
 FastAPI では `@app.get("/url")` のようなデコレーターで、URL とそれを処理する関数を紐づけます。
 
@@ -51,15 +51,15 @@ def read_item(item_id: int, q: str = None):
     return {"item_id": item_id, "q": q}
 ```
 
-起動：
+起動します：
 
 ```bash
 uvicorn main:app --reload
-# → http://localhost:8000 で API が起動
-# → http://localhost:8000/docs で自動生成ドキュメントが見られる
+# → http://localhost:8000 で API が起動します
+# → http://localhost:8000/docs で自動生成ドキュメントが見られます
 ```
 
-**`--reload`** をつけると、コードを変更するたびに自動再起動します（開発時に便利）。
+**`--reload`** をつけると、コードを変更するたびに自動再起動します（開発時に便利です）。
 
 ---
 
@@ -74,12 +74,12 @@ app = FastAPI()
 # 仮のデータストア
 items = []
 
-# GET：データを取得する
+# GET：データを取得します
 @app.get("/items")
 def get_items():
     return items
 
-# POST：データを作成する
+# POST：データを作成します
 class Item(BaseModel):
     name: str
     price: float
@@ -90,7 +90,7 @@ def create_item(item: Item):
     items.append(item)
     return item
 
-# DELETE：データを削除する
+# DELETE：データを削除します
 @app.delete("/items/{index}")
 def delete_item(index: int):
     removed = items.pop(index)
@@ -120,8 +120,8 @@ class NewsItem(BaseModel):
 
 @app.post("/news")
 def create_news(item: NewsItem):
-    # FastAPI が自動でバリデーションしてくれる
-    # 型が合わなければ 422 エラーが返る
+    # FastAPI が自動でバリデーションしてくれます
+    # 型が合わなければ 422 エラーが返ります
     return {"created": item}
 ```
 
@@ -161,10 +161,10 @@ def filter_data(min_score: float = 0, category: str = None):
 
 ## 非同期処理（async def）
 
-FastAPI は非同期処理に対応しています。I/O 待ちが多い処理（DB クエリ、外部API呼び出し）は `async def` にすると並列処理できます。
+FastAPI は非同期処理に対応しています。I/O 待ちが多い処理（DB クエリ、外部 API 呼び出し）は `async def` にすると並列処理できます。
 
 ```python
-import httpx  # 非同期HTTPクライアント
+import httpx  # 非同期 HTTP クライアント
 
 @app.get("/external-data")
 async def get_external():
@@ -179,7 +179,7 @@ CPU バウンドな処理（機械学習の推論など）は通常の `def` で
 
 ## ミドルウェア（CORS の設定）
 
-フロントエンド（Astro など別のドメイン）から API を呼ぶ場合、 **CORS** の設定が必要です。
+フロントエンド（Astro など別のドメイン）から API を呼ぶ場合、**CORS** の設定が必要です。
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
@@ -196,14 +196,14 @@ app.add_middleware(
 
 ## 自動ドキュメント
 
-FastAPI は型情報から自動でAPIドキュメントを生成します。
+FastAPI は型情報から自動で API ドキュメントを生成します。
 
 | URL | 内容 |
 |-----|------|
-| `http://localhost:8000/docs` | Swagger UI（インタラクティブに試せる） |
+| `http://localhost:8000/docs` | Swagger UI（インタラクティブに試せます） |
 | `http://localhost:8000/redoc` | ReDoc（読みやすい仕様書） |
 
-ブラウザから直接APIをテストできるため、開発・デバッグが非常に楽です。
+ブラウザから直接 API をテストできるため、開発・デバッグが非常に楽です。
 
 ---
 
@@ -245,7 +245,7 @@ docker run -p 8000:8000 my-api
 A. FastAPI は型ヒントを活用した自動バリデーション・ドキュメント生成・非同期対応が標準で付いています。Flask はシンプルで歴史が長く情報も多いですが、型の安全性は弱いです。新規プロジェクトは FastAPI が推奨されることが多いです。
 
 **Q. データは DB に保存すべき？**  
-A. 本番APIでは必須です。このページのサンプルはメモリやCSVを使っていますが、再起動でデータが消えます。[データベース × Web](データベース-Web) ページで DB との接続方法を解説します。
+A. 本番 API では必須です。このページのサンプルはメモリや CSV を使っていますが、再起動でデータが消えます。[データベース × Web](データベース-Web) ページで DB との接続方法を解説しています。
 
 **Q. 認証はどうする？**  
 A. FastAPI には OAuth2・JWT 認証のサポートが組み込まれています。公式ドキュメントの「Security」セクションを参照してください。
@@ -259,11 +259,6 @@ A. FastAPI には OAuth2・JWT 認証のサポートが組み込まれていま�
 - [データベース × Web](データベース-Web) — データの永続化
 - [Docker](Docker) — コンテナ化の詳細
 - [セキュリティ](セキュリティ) — API のセキュリティ対策
-
----
-
-[← STEP 19: Streamlit](Streamlit) ／ [STEP 21: 機械学習モデルのデプロイ →](MLデプロイ)
-
 
 ---
 

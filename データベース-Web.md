@@ -8,7 +8,7 @@
 
 ## Web 開発でのデータベースの役割
 
-静的サイト（`ota_hp` のような Astro サイト）はデータベースを使いませんが、動的な Web アプリには必須です。
+静的サイト（Astro サイトなど）はデータベースを使いませんが、動的な Web アプリには必須です。
 
 | ユースケース | 例 |
 |------------|-----|
@@ -19,23 +19,23 @@
 
 ---
 
-> **CRUD とは：** データ操作の基本4種類の頭文字です。**C**reate（作成）・**R**ead（取得）・**U**pdate（更新）・**D**elete（削除）。ほぼすべての Web アプリは、この4操作の組み合わせでデータを管理します。SQL の INSERT・SELECT・UPDATE・DELETE に対応します。
+> **CRUD とは：** データ操作の基本 4 種類の頭文字です。**C**reate（作成）・**R**ead（取得）・**U**pdate（更新）・**D**elete（削除）。ほぼすべての Web アプリは、この 4 操作の組み合わせでデータを管理します。SQL の INSERT・SELECT・UPDATE・DELETE に対応します。
 
 ## Web 開発でよく使う DB の種類
 
 | DB | 特徴 | 用途 |
 |----|------|------|
-| **PostgreSQL** | 高機能・型が豊富（配列・JSON対応） | 本番 Web サービス全般 |
+| **PostgreSQL** | 高機能・型が豊富（配列・JSON 対応） | 本番 Web サービス全般 |
 | **MySQL / MariaDB** | 高速・シェアが大きい | Web アプリ全般 |
-| **SQLite** | ファイル1つで動く・設定不要 | 開発・小規模ツール・Streamlit アプリ |
+| **SQLite** | ファイル 1 つで動きます | 開発・小規模ツール・Streamlit アプリ |
 | **Redis** | インメモリ・超高速 | キャッシュ・セッション管理 |
 
 ---
 
 ## SQL クイックリファレンス
 
-> **情報工学メモ：インデックスとは（B木、なぜ速くなるか）**  
-> テーブルに数百万行あるとき、`WHERE id = 1234` のような検索を全行スキャンすると非常に遅くなります。 **インデックス（索引）** は本の索引と同じで、特定の列の値とその行の場所を事前に整理した構造です。多くの RDBMS では **B木（B-tree）** というデータ構造でインデックスを実装しており、二分探索に似た仕組みで O(log n) の時間で目的の行を見つけられます。ただしインデックスは INSERT・UPDATE のたびに更新コストがかかるため、検索頻度の高い列（主キー・外部キー・WHERE でよく使う列）に絞って設定するのが基本です。
+> **情報工学メモ：インデックスとは（B 木、なぜ速くなるか）**  
+> テーブルに数百万行あるとき、`WHERE id = 1234` のような検索を全行スキャンすると非常に遅くなります。**インデックス（索引）** は本の索引と同じで、特定の列の値とその行の場所を事前に整理した構造です。多くの RDBMS では **B 木（B-tree）** というデータ構造でインデックスを実装しており、二分探索に似た仕組みで O(log n) の時間で目的の行を見つけられます。ただしインデックスは INSERT・UPDATE のたびに更新コストがかかるため、検索頻度の高い列（主キー・外部キー・WHERE でよく使う列）に絞って設定するのが基本です。
 
 DS コースで学んだ内容の確認用です。
 
@@ -74,7 +74,7 @@ DELETE FROM users WHERE id = 1;   -- WHERE 忘れに注意！
 
 ## Python から PostgreSQL に接続する
 
-### psycopg2（生SQL）
+### psycopg2（生 SQL）
 
 ```bash
 pip install psycopg2-binary
@@ -84,20 +84,20 @@ pip install psycopg2-binary
 import psycopg2
 import os
 
-# 接続（接続情報は環境変数で管理）
+# 接続（接続情報は環境変数で管理します）
 conn = psycopg2.connect(os.environ["DATABASE_URL"])
 cur  = conn.cursor()
 
-# クエリ実行（SQL インジェクション対策：%s でプレースホルダ）
+# クエリ実行（SQL インジェクション対策：%s でプレースホルダを使います）
 cur.execute(
     "SELECT id, name, score FROM users WHERE score >= %s",
-    (80,)  # ← タプルで渡す
+    (80,)  # ← タプルで渡します
 )
 rows = cur.fetchall()
 for row in rows:
     print(row)  # (1, '田中', 88.5)
 
-# 書き込み操作はコミットが必要
+# 書き込み操作はコミットが必要です
 cur.execute(
     "INSERT INTO users (name, email) VALUES (%s, %s)",
     ("山田", "yamada@example.com")
@@ -190,7 +190,7 @@ class UserResponse(BaseModel):
     score: float
 
     class Config:
-        from_attributes = True  # ORM モデルから変換
+        from_attributes = True  # ORM モデルから変換します
 
 @app.get("/users", response_model=list[UserResponse])
 def list_users(db: Session = Depends(get_db)):
@@ -217,19 +217,19 @@ def get_user(user_id: int, db: Session = Depends(get_db)):
 ## N+1 問題（Web DB でよく起きるバグ）
 
 > **情報工学メモ：トランザクションと ACID 特性**  
-> **トランザクション** とは、複数の DB 操作をひとまとまりの「1処理」として扱う仕組みです。たとえば「口座Aから引き落とし→口座Bに入金」の2操作は、途中で失敗すると不整合が生じます。トランザクションを使えば「全部成功（コミット）か全部取り消し（ロールバック）」のどちらかを保証できます。信頼性の高い DB はトランザクションに **ACID** の4性質を保証します： **A** tomicity（不可分性：全完了 or 全取消）、 **C** onsistency（一貫性：制約を常に満たす）、 **I** solation（独立性：並列実行しても互いに干渉しない）、 **D** urability（永続性：コミット後はシステム障害でも消えない）。Python コードでは `session.commit()` と `session.rollback()` がこれに対応します。
+> **トランザクション** とは、複数の DB 操作をひとまとまりの「1 処理」として扱う仕組みです。たとえば「口座 A から引き落とし→口座 B に入金」の 2 操作は、途中で失敗すると不整合が生じます。トランザクションを使えば「全部成功（コミット）か全部取り消し（ロールバック）」のどちらかを保証できます。信頼性の高い DB はトランザクションに **ACID** の 4 性質を保証します： **A**tomicity（不可分性：全完了 or 全取消）、**C**onsistency（一貫性：制約を常に満たします）、**I**solation（独立性：並列実行しても互いに干渉しません）、**D**urability（永続性：コミット後はシステム障害でも消えません）。Python コードでは `session.commit()` と `session.rollback()` がこれに対応します。
 
-**なぜ問題か：** ユーザーが100人いれば SQL が101回（1 + 100）発行されます。1000人なら1001回。ループの中で毎回 DB に問い合わせるため、件数が増えるほど応答時間が劇的に悪化します。DS の文脈ではあまり意識しませんが、Web API では重要なパフォーマンス問題です。
+**なぜ問題なのか：** ユーザーが 100 人いれば SQL が 101 回（1 + 100）発行されます。1000 人なら 1001 回です。ループの中で毎回 DB に問い合わせるため、件数が増えるほど応答時間が劇的に悪化します。DS の文脈ではあまり意識しませんが、Web API では重要なパフォーマンス問題です。
 
 ```python
-# ❌ N+1 問題：ユーザー数だけ SQL が発行される
+# ❌ N+1 問題：ユーザー数だけ SQL が発行されます
 users = session.query(User).all()          # SQL × 1
 for user in users:
     orders = session.query(Order).filter(
         Order.user_id == user.id
     ).all()                                 # SQL × N 回！
 
-# ✅ JOIN で一度に取得する
+# ✅ JOIN で一度に取得します
 from sqlalchemy.orm import joinedload
 
 users = session.query(User).options(
@@ -253,14 +253,14 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data  # データを永続化
+      - postgres_data:/var/lib/postgresql/data  # データを永続化します
 
 volumes:
   postgres_data:
 ```
 
 ```bash
-docker compose up -d   # バックグラウンドで起動
+docker compose up -d   # バックグラウンドで起動します
 
 # 接続確認
 DATABASE_URL=postgresql://myuser:mypassword@localhost:5432/mydb
@@ -287,7 +287,7 @@ conn.execute("""
     )
 """)
 
-# 予測ログを保存
+# 予測ログを保存します
 def save_log(input_data: dict, prediction: int):
     import json
     conn.execute(
@@ -296,7 +296,7 @@ def save_log(input_data: dict, prediction: int):
     )
     conn.commit()
 
-# ログを表示
+# ログを表示します
 logs = pd.read_sql("SELECT * FROM logs ORDER BY created_at DESC LIMIT 50", conn)
 st.dataframe(logs)
 ```
@@ -306,10 +306,10 @@ st.dataframe(logs)
 ## よくある疑問
 
 **Q. DS で使う pandas の DataFrame と DB のテーブルの違いは？**  
-A. DataFrame はメモリ上の一時的なデータ構造です。DB は永続化されており、複数のユーザー・サーバーから同時アクセスできます。Web アプリでは DB が必須ですが、分析作業には DataFrame が便利です。両者を組み合わせる（`pd.read_sql()` で DB からDataFrameへ）のが典型的なパターンです。
+A. DataFrame はメモリ上の一時的なデータ構造です。DB は永続化されており、複数のユーザー・サーバーから同時アクセスできます。Web アプリでは DB が必須ですが、分析作業には DataFrame が便利です。両者を組み合わせる（`pd.read_sql()` で DB から DataFrame へ）のが典型的なパターンです。
 
 **Q. ORM を使うべき？生 SQL を書くべき？**  
-A. 一般的な CRUD は ORM が便利です。複雑な集計・分析クエリや、パフォーマンスが重要な箇所は生 SQL（またはSQLAlchemy の `text()`）を使うのが現実的な判断です。
+A. 一般的な CRUD は ORM が便利です。複雑な集計・分析クエリや、パフォーマンスが重要な箇所は生 SQL（または SQLAlchemy の `text()`）を使うのが現実的な判断です。
 
 ---
 
@@ -318,11 +318,6 @@ A. 一般的な CRUD は ORM が便利です。複雑な集計・分析クエリ
 - [セキュリティ](セキュリティ) — 接続情報の安全な管理（.env）
 - [Docker](Docker) — PostgreSQL をローカルで動かす
 - [Python × Web API（FastAPI）](FastAPI) — API との組み合わせ
-
----
-
-[← STEP 21: 機械学習モデルのデプロイ](MLデプロイ)
-
 
 ---
 
