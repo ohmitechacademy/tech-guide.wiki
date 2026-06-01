@@ -330,3 +330,8 @@ A. `main` にプッシュする前であれば対処できます。まずチー�
 ---
 
 [← STEP 3: Linux 基礎](Linux基礎) ／ [STEP 5: GitHub →](GitHub)
+
+
+---
+
+← [STEP 3 Linux 基礎](Linux基礎) ｜ [ホーム](Home) ｜ [STEP 5 GitHub](GitHub) →

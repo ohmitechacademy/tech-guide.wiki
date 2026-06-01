@@ -436,3 +436,8 @@ A. エラーになります。値を後で変える可能性がある場合は `
 ---
 
 [← STEP 9: Markdown](Markdown) ／ [STEP 11: TypeScript →](TypeScript)
+
+
+---
+
+← [STEP 9 Markdown](Markdown) ｜ [ホーム](Home) ｜ [STEP 11 TypeScript](TypeScript) →

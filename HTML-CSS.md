@@ -296,3 +296,8 @@ A. 16進数のカラーコードです。`#RRGGBB`（赤・緑・青）の形式
 ---
 
 [← STEP 7: セキュリティ](セキュリティ) ／ [STEP 9: Markdown →](Markdown)
+
+
+---
+
+← [STEP 7 セキュリティ](セキュリティ) ｜ [ホーム](Home) ｜ [STEP 9 Markdown](Markdown) →

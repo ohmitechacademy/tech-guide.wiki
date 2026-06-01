@@ -265,3 +265,8 @@ A. conda は Python 自体のバージョン管理もできます。venv は軽�
 ---
 
 [← STEP 16: CI/CD](CI-CD) ／ [STEP 18: pandas / scikit-learn / matplotlib →](pandas-sklearn)
+
+
+---
+
+← [STEP 16 CI/CD](CI-CD) ｜ [ホーム](Home) ｜ [STEP 18 pandas / scikit-learn](pandas-sklearn) →

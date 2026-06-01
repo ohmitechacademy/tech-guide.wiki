@@ -161,3 +161,8 @@ A. パッケージの正確なバージョンを記録したファイルです�
 ---
 
 [← STEP 11: TypeScript](TypeScript) ／ [STEP 13: Astro →](Astro)
+
+
+---
+
+← [STEP 11 TypeScript](TypeScript) ｜ [ホーム](Home) ｜ [STEP 13 Astro](Astro) →
