@@ -275,4 +275,4 @@ A. Streamlit Community Cloud では GitHub アカウントによるアクセス�
 
 ---
 
-← [STEP 21 pandas / scikit-learn / matplotlib](pandas-sklearn) ｜ [ホーム](Home) ｜ [STEP 23 Python × Web API（FastAPI）](FastAPI) →
+← [STEP 23 データ可視化](データ可視化) ｜ [ホーム](Home) ｜ [STEP 25 Python × Web API（FastAPI）](FastAPI) →

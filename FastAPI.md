@@ -262,4 +262,4 @@ A. FastAPI には OAuth2・JWT 認証のサポートが組み込まれていま�
 
 ---
 
-← [STEP 22 Streamlit](Streamlit) ｜ [ホーム](Home) ｜ [STEP 24 機械学習モデルのデプロイ](MLデプロイ) →
+← [STEP 24 Streamlit](Streamlit) ｜ [ホーム](Home) ｜ [STEP 26 機械学習モデルのデプロイ](MLデプロイ) →
