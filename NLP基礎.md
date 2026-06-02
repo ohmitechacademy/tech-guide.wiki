@@ -280,6 +280,71 @@ print(vec.shape)  # (100,)
 
 Transformer はこれを **Self-Attention（自己注意機構）** で解決しました。Self-Attention は「文中のすべての単語が、他のすべての単語にどれだけ注目すべきか」を同時に計算します。
 
+### Self-Attention をライブラリのたとえで理解する
+
+```
+文章：「彼女は猫を飼っている。彼女はとても大切にしている。」
+
+問い：「大切にしている」の主語は誰か？
+  → 「彼女」が主語（「猫」ではない）
+
+RNN の問題：
+  右から左に 1 単語ずつ読んでいくため、
+  文が長いと最初の「彼女」の情報が薄れてしまう（忘却）
+
+Self-Attention の解決策：
+  「大切にしている」というトークンが
+  「彼女（0.8）」「は（0.1）」「猫（0.1）」に注目する
+  → 離れた位置にある「彼女」との関係を直接学習できる
+
+注目度 = Attention 重み（0〜1, 合計 1）
+```
+
+**Q/K/V の役割（図書館のたとえ）：**
+
+```
+図書館で「機械学習の教科書を探したい」とき：
+
+  Query (Q) = あなたの「検索クエリ」（「機械学習 教科書」）
+  Key   (K) = 本棚の各本の「タグ・キーワード」（本の背表紙）
+  Value (V) = 本の「実際の内容」
+
+処理の流れ：
+  1. Query と全ての Key の「類似度」を計算（どの本が一致するか）
+  2. 類似度を Softmax で「注目度（0〜1）」に変換
+  3. 注目度に応じて Value を加重平均 → 「関連性の高い情報の合成」
+
+Attention(Q,K,V) = softmax(QKᵀ / √d_k) × V
+```
+
+```python
+import torch
+import torch.nn.functional as F
+
+# 簡単な Self-Attention の実装
+def self_attention(Q, K, V):
+    d_k = Q.size(-1)
+    # Q と K の類似度（内積）を計算し、スケーリング
+    scores  = Q @ K.transpose(-2, -1) / d_k ** 0.5
+    # Softmax で確率分布（注目度）に変換
+    weights = F.softmax(scores, dim=-1)
+    # 注目度に応じて V を加重平均
+    return weights @ V, weights
+
+# 5 単語の文章、各単語を 8 次元ベクトルで表現
+seq_len, d_model = 5, 8
+Q = torch.randn(seq_len, d_model)
+K = torch.randn(seq_len, d_model)
+V = torch.randn(seq_len, d_model)
+
+output, attn_weights = self_attention(Q, K, V)
+print(f"出力の形状: {output.shape}")      # (5, 8) — 各単語の新しい表現
+print(f"注目度の形状: {attn_weights.shape}")  # (5, 5) — 各単語が他の単語にどれだけ注目するか
+
+# attn_weights[i, j] = i 番目の単語が j 番目の単語に注目する度合い（0〜1）
+print("注目度（各行の合計 = 1）:\n", attn_weights.detach().numpy().round(2))
+```
+
 次の図は、Transformer が文章を処理する大まかな流れです。テキストをトークンへ分割し、ベクトルへ変換し、位置情報を加え、Self-Attention で単語同士の関係を学習します。
 
 ```
