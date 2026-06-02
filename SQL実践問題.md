@@ -317,4 +317,4 @@ SELECT COALESCE(manager_id, 0) FROM employees;
 
 ---
 
-← [STEP 51 データベース詳解](データベース詳解) ｜ [ホーム](Home) ｜ [STEP 53 Web / API 設計](WebAPI設計) →
+[← ホームへ](Home)

@@ -678,4 +678,4 @@ A. 古い書き方です。スコープの扱いに落とし穴があるため�
 
 ---
 
-← [STEP 9 Markdown](Markdown) ｜ [ホーム](Home) ｜ [STEP 11 TypeScript](TypeScript) →
+[← ホームへ](Home)

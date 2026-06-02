@@ -306,4 +306,4 @@ git commit -m "変更内容"
 
 ---
 
-← [STEP 8 HTML / CSS](HTML-CSS) ｜ [ホーム](Home) ｜ [STEP 10 JavaScript 基礎](JavaScript) →
+[← ホームへ](Home)

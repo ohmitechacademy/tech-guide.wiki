@@ -219,4 +219,4 @@ class ResidualBlock(nn.Module):
 
 ---
 
-← [STEP 35 PyTorch 入門](PyTorch入門) ｜ [ホーム](Home) ｜ [STEP 37 RNN・時系列](RNN-時系列) →
+[← ホームへ](Home)

@@ -332,4 +332,4 @@ y = df["temp"]
 
 ---
 
-← [STEP 36 CNN（画像認識）](CNN) ｜ [ホーム](Home) ｜ [STEP 38 NLP 基礎](NLP基礎) →
+[← ホームへ](Home)

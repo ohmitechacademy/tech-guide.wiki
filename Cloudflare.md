@@ -274,4 +274,4 @@ A. Deployments タブの右上に **「Retry deployment」** ボタンがあり�
 
 ---
 
-← [STEP 14 Docker](Docker) ｜ [ホーム](Home) ｜ [STEP 16 CI/CD](CI-CD) →
+[← ホームへ](Home)

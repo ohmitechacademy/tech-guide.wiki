@@ -272,4 +272,4 @@ clf = pipeline("sentiment-analysis", model="your-username/my-sentiment-model")
 
 ---
 
-← [STEP 39 LLM 活用入門](LLM活用入門) ｜ [ホーム](Home) ｜ [STEP 41 実験管理（MLflow/wandb）](実験管理) →
+[← ホームへ](Home)

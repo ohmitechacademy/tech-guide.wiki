@@ -283,4 +283,4 @@ for epoch in range(10):
 
 ---
 
-← [STEP 34 深層学習入門](深層学習入門) ｜ [ホーム](Home) ｜ [STEP 36 CNN（画像認識）](CNN) →
+[← ホームへ](Home)

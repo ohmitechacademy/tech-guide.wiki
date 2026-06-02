@@ -365,4 +365,4 @@ A. Streamlit Community Cloud では GitHub アカウントによるアクセス�
 
 ---
 
-← [STEP 23 データ可視化](データ可視化) ｜ [ホーム](Home) ｜ [STEP 25 Python × Web API（FastAPI）](FastAPI) →
+[← ホームへ](Home)

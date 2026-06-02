@@ -508,4 +508,4 @@ Tool Use や複雑な推論には `sonnet` 以上を推奨します。`haiku` �
 
 ---
 
-← [STEP 38 NLP 基礎](NLP基礎) ｜ [ホーム](Home) ｜ [STEP 40 Hugging Face 入門](HuggingFace入門) →
+[← ホームへ](Home)

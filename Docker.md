@@ -263,4 +263,4 @@ A. `volumes` の設定により、ローカルのファイルとコンテナが�
 
 ---
 
-← [STEP 13 Astro](Astro) ｜ [ホーム](Home) ｜ [STEP 15 Cloudflare](Cloudflare) →
+[← ホームへ](Home)

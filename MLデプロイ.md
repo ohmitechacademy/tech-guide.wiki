@@ -378,4 +378,4 @@ A. sklearn の推論は基本的に高速ですが、バッチ予測（複数サ
 
 ---
 
-← [STEP 25 Python × Web API（FastAPI）](FastAPI) ｜ [ホーム](Home) ｜ [STEP 27 データベース基礎](データベース基礎) →
+[← ホームへ](Home)

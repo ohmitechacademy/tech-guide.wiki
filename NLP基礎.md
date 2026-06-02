@@ -372,4 +372,4 @@ for text in texts:
 
 ---
 
-← [STEP 37 RNN・時系列](RNN-時系列) ｜ [ホーム](Home) ｜ [STEP 39 LLM 活用入門](LLM活用入門) →
+[← ホームへ](Home)
