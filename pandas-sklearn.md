@@ -263,6 +263,57 @@ def get_data():
 
 ---
 
+## 時系列データ処理
+
+pandas は時系列データ（DatetimeIndex）の操作に特化した機能を持ちます。
+
+```python
+import pandas as pd
+import numpy as np
+
+# DatetimeIndex を持つ DataFrame を作成
+dates = pd.date_range("2024-01-01", periods=365, freq="D")
+df = pd.DataFrame({
+    "sales": np.random.randint(50, 200, 365),
+    "temp":  np.random.normal(15, 8, 365),
+}, index=dates)
+
+# ── リサンプリング（集約粒度を変える） ─────────────────────
+weekly  = df["sales"].resample("W").sum()    # 週次集計
+monthly = df["sales"].resample("ME").mean()  # 月次平均
+
+# ── ローリング集計 ─────────────────────────────────────────
+df["sales_7d_avg"]  = df["sales"].rolling(window=7).mean()    # 7 日移動平均
+df["sales_7d_std"]  = df["sales"].rolling(window=7).std()     # 7 日標準偏差
+df["sales_30d_max"] = df["sales"].rolling(window=30).max()    # 30 日最大値
+
+# ── シフト（過去の値を特徴量に） ─────────────────────────────
+df["sales_lag1"]  = df["sales"].shift(1)   # 1 日前
+df["sales_lag7"]  = df["sales"].shift(7)   # 1 週前
+df["diff_1"]      = df["sales"].diff(1)    # 1 日変化量
+
+# ── 日時インデックスから特徴量を抽出 ────────────────────────
+df["month"]       = df.index.month
+df["dayofweek"]   = df.index.dayofweek
+df["is_weekend"]  = df["dayofweek"].isin([5, 6]).astype(int)
+df["quarter"]     = df.index.quarter
+
+# ── 時間範囲でフィルタリング ─────────────────────────────────
+q1 = df["2024-01-01":"2024-03-31"]
+recent = df[df.index >= "2024-06-01"]
+
+print(df.tail())
+```
+
+| 操作 | 意味 |
+|------|------|
+| `resample("W")` | 週単位で集約（W=Weekly, ME=月末, QE=四半期末） |
+| `rolling(n)` | 直近 n ステップの窓集計 |
+| `shift(k)` | k 期分シフト（正=過去、負=未来） |
+| `diff(k)` | k 期差分（`x[t] - x[t-k]`） |
+
+---
+
 ## よくある疑問
 
 **Q. pandas Series と NumPy 配列の違いは？**  

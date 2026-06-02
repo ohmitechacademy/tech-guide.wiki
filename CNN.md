@@ -191,6 +191,142 @@ class ResidualBlock(nn.Module):
 
 ---
 
+## 学習ループの実装（CIFAR-10）
+
+CNN 固有の学習ループの例です。訓練フェーズと検証フェーズを分け、各エポックで精度を記録します。
+
+```python
+import torch
+import torch.nn as nn
+import torchvision
+import torchvision.transforms as transforms
+from torch.utils.data import DataLoader
+
+# CIFAR-10（32×32 カラー画像、10 クラス）
+transform = transforms.Compose([
+    transforms.RandomHorizontalFlip(),
+    transforms.RandomCrop(32, padding=4),
+    transforms.ToTensor(),
+    transforms.Normalize((0.5,), (0.5,)),
+])
+train_set = torchvision.datasets.CIFAR10(root="./data", train=True, download=True, transform=transform)
+val_set   = torchvision.datasets.CIFAR10(root="./data", train=False, download=True,
+                                          transform=transforms.Compose([transforms.ToTensor(),
+                                                                        transforms.Normalize((0.5,),(0.5,))]))
+train_loader = DataLoader(train_set, batch_size=128, shuffle=True,  num_workers=2)
+val_loader   = DataLoader(val_set,   batch_size=256, shuffle=False, num_workers=2)
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model  = SimpleCNN(num_classes=10).to(device)  # 前の節で定義
+
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=30)
+
+best_val_acc = 0.0
+
+for epoch in range(30):
+    # ── 訓練フェーズ ──────────────────────────────
+    model.train()
+    train_loss, correct, total = 0.0, 0, 0
+    for images, labels in train_loader:
+        images, labels = images.to(device), labels.to(device)
+        optimizer.zero_grad()
+        outputs = model(images)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        train_loss += loss.item() * images.size(0)
+        correct += (outputs.argmax(1) == labels).sum().item()
+        total += labels.size(0)
+    train_acc = correct / total
+
+    # ── 検証フェーズ ──────────────────────────────
+    model.eval()
+    val_loss, val_correct, val_total = 0.0, 0, 0
+    with torch.no_grad():
+        for images, labels in val_loader:
+            images, labels = images.to(device), labels.to(device)
+            outputs = model(images)
+            val_loss += criterion(outputs, labels).item() * images.size(0)
+            val_correct += (outputs.argmax(1) == labels).sum().item()
+            val_total += labels.size(0)
+    val_acc = val_correct / val_total
+
+    scheduler.step()
+
+    print(f"Epoch {epoch+1:2d} | train acc {train_acc:.3f} | val acc {val_acc:.3f}")
+
+    # ベストモデルを保存
+    if val_acc > best_val_acc:
+        best_val_acc = val_acc
+        torch.save(model.state_dict(), "best_cnn.pt")
+
+print(f"最良検証精度: {best_val_acc:.3f}")
+```
+
+`model.train()` にすると Dropout と BatchNorm が訓練モードになり、`model.eval()` + `torch.no_grad()` で検証/推論モードに切り替わります。この切り替えを忘れると精度が不安定になります。
+
+---
+
+## Grad-CAM（視覚的説明）
+
+Grad-CAM は、CNN がどの領域を見てクラスを判断したかを**ヒートマップ**で可視化する手法です。最後の畳み込み層の勾配を使います。
+
+```python
+import torch
+import torch.nn.functional as F
+import numpy as np
+import matplotlib.pyplot as plt
+
+class GradCAM:
+    def __init__(self, model, target_layer):
+        self.model = model
+        self.gradients = None
+        self.activations = None
+
+        target_layer.register_forward_hook(
+            lambda m, i, o: setattr(self, "activations", o))
+        target_layer.register_backward_hook(
+            lambda m, gi, go: setattr(self, "gradients", go[0]))
+
+    def generate(self, x, class_idx=None):
+        self.model.eval()
+        output = self.model(x)
+        if class_idx is None:
+            class_idx = output.argmax(1).item()
+
+        self.model.zero_grad()
+        output[0, class_idx].backward()
+
+        # チャンネル方向の勾配の平均重み
+        weights = self.gradients.mean(dim=[2, 3], keepdim=True)
+        cam = (weights * self.activations).sum(dim=1, keepdim=True)
+        cam = F.relu(cam)
+
+        # 入力サイズにリサイズして 0-1 正規化
+        cam = F.interpolate(cam, size=x.shape[2:], mode="bilinear", align_corners=False)
+        cam = (cam - cam.min()) / (cam.max() - cam.min() + 1e-8)
+        return cam.squeeze().detach().numpy()
+
+
+# モデルの最後の畳み込み層を指定
+grad_cam = GradCAM(model, model.features[-3])  # SimpleCNN の場合の例
+
+# 1 枚の画像で試す
+img_tensor = images[0:1].to(device)
+heatmap = grad_cam.generate(img_tensor)
+
+plt.imshow(heatmap, cmap="jet", alpha=0.5)
+plt.colorbar()
+plt.title("Grad-CAM ヒートマップ")
+plt.savefig("gradcam.png", dpi=150)
+```
+
+赤い領域ほどモデルが強く注目した部分です。分類ミスがあったときに「どこを見ていたか」を確認するデバッグ手法として使われます。
+
+---
+
 ## 代表的なアーキテクチャ
 
 | モデル | 特徴 | 用途 |
