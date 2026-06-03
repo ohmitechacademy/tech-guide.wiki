@@ -83,20 +83,19 @@ Git での作業は、次の 3 ステップが基本です。
 
 次の図は、編集したファイルが履歴として保存されるまでの流れです。`add` は「次のコミットに含める候補へ入れる」、`commit` は「履歴として確定する」と考えてください。
 
-```
-① ファイルを編集します
-      ↓
-② git add（「この変更を記録したい」と宣言します）
-      ↓
-③ git commit（「記録する」＝セーブポイントを作ります）
+```mermaid
+flowchart TB
+    A["① ファイルを編集します"] --> B["② git add（「この変更を記録したい」と宣言します）"]
+    B --> C["③ git commit（「記録する」＝セーブポイントを作ります）"]
 ```
 
 さらに GitHub（クラウド）と連携する場合：
 
 ローカルの履歴は自分の PC の中にあります。チームで共有したり、GitHub に保存したりするには `push` が必要です。
 
-```
-④ git push（GitHub にアップロードします）
+```mermaid
+flowchart TB
+    D["④ git push（GitHub にアップロードします）"]
 ```
 
 ---
@@ -193,11 +192,11 @@ git pull origin main
 
 ブランチは、コミット履歴の流れを分けるための仕組みです。`main` を安定版として保ち、新しい機能や修正は別ブランチで進めます。
 
-```
-main ブランチ（本番サイトに反映される安定版）
-  │
-  ├── feature/update-top  ← ここで作業（main に影響しません）
-  └── feature/add-news    ← 別の人が同時に作業できます
+```mermaid
+flowchart TD
+    main["main ブランチ（本番サイトに反映される安定版）"]
+    main --> feature1["feature/update-top ← ここで作業（main に影響しません）"]
+    main --> feature2["feature/add-news ← 別の人が同時に作業できます"]
 ```
 
 ### ブランチを使う手順
@@ -233,11 +232,19 @@ git push origin feature/update-top-page
 
 GitHub Flow では、`main` を常に安定した状態に保ち、作業は短い feature ブランチで行います。作業が終わったら Pull Request を作り、レビュー後に `main` へ統合します。
 
-```
-main ─────────────────────────────── 本番（常にデプロイ可能な状態）
-  │
-  ├── feature/add-news ──→ PR → main にマージ
-  └── fix/header-bug   ──→ PR → main にマージ
+```mermaid
+gitGraph
+   commit id: "initial"
+   branch feature/add-news
+   checkout feature/add-news
+   commit id: "add news"
+   checkout main
+   merge feature/add-news id: "PR merge"
+   branch fix/header-bug
+   checkout fix/header-bug
+   commit id: "fix bug"
+   checkout main
+   merge fix/header-bug id: "PR merge 2"
 ```
 
 **ルール：**
@@ -255,13 +262,31 @@ main ─────────────────────────
 
 Git Flow は、リリース準備や緊急修正のブランチを分ける、より複雑な運用です。大規模な製品開発では役に立ちますが、小さなチームでは管理コストが高くなりがちです。
 
-```
-main     ─────────────────── 本番リリース済みのみ
-develop  ────────────────── 開発中の統合ブランチ
-  │
-  ├── feature/xxx ──→ develop にマージ
-  ├── release/1.2 ──→ テスト後に main + develop にマージ
-  └── hotfix/urgent ──→ main + develop に緊急マージ
+```mermaid
+gitGraph
+   commit id: "v1.0"
+   branch develop
+   checkout develop
+   commit id: "dev start"
+   branch feature/xxx
+   checkout feature/xxx
+   commit id: "feature work"
+   checkout develop
+   merge feature/xxx id: "merge feature"
+   branch release/1.2
+   checkout release/1.2
+   commit id: "release prep"
+   checkout main
+   merge release/1.2 id: "v1.2"
+   checkout develop
+   merge release/1.2 id: "sync develop"
+   branch hotfix/urgent
+   checkout hotfix/urgent
+   commit id: "urgent fix"
+   checkout main
+   merge hotfix/urgent id: "hotfix main"
+   checkout develop
+   merge hotfix/urgent id: "hotfix develop"
 ```
 
 ---

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/Users/ng/Documents/ota/tech-guide.wiki/*.md)",
+      "Write(/Users/ng/Documents/ota/tech-guide.wiki/*.md)"
+    ]
+  }
+}

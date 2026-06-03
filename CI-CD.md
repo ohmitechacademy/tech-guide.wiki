@@ -49,8 +49,9 @@ CI/CD は、コードを変更したときに自動でチェックし、必要�
 
 このプロジェクトでは、GitHub に変更が入り、Cloudflare Pages がそれを検知してビルド・デプロイします。つまり、人が手でサーバーへファイルを置くのではなく、変更履歴を起点に自動化されています。
 
-```
-git push → GitHub → Cloudflare Pages が検知 → 自動ビルド → 自動デプロイ
+```mermaid
+flowchart LR
+    Push["git push"] --> GitHub --> Detect["Cloudflare Pages が検知"] --> Build["自動ビルド"] --> Deploy["自動デプロイ"]
 ```
 
 Cloudflare Pages との連携がそのまま CD（継続的デプロイ）になっています。

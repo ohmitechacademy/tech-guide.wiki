@@ -302,7 +302,7 @@ Self-Attention の解決策：
 
 **Q/K/V の役割（図書館のたとえ）：**
 
-Self-Attention の式が `Attention(Q, K, V) = softmax(QKᵀ / √d_k) × V` という形になる理由を、直感から順を追って考えましょう。
+Self-Attention の式が $\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$ という形になる理由を、直感から順を追って考えましょう。
 
 やりたいことは「あるトークンが他のどのトークンと関係が深いかを計算し、関係の深さに応じて情報を集める」ことです。
 
@@ -315,15 +315,15 @@ Self-Attention の式が `Attention(Q, K, V) = softmax(QKᵀ / √d_k) × V` と
 
 処理の流れ：
   1. Query と全ての Key の「類似度」を計算（どの本が一致するか）
-     → QKᵀ という内積で計算：類似したベクトルほど内積が大きくなる
+     → QK^T という内積で計算：類似したベクトルほど内積が大きくなる
   2. 類似度を Softmax で「注目度（0〜1）」に変換
      → 合計が 1 になるので「重み」として扱える
-     → √d_k で割るのは、次元が大きいと内積が大きくなりすぎて
+     → sqrt(d_k) で割るのは、次元が大きいと内積が大きくなりすぎて
         Softmax が「勝者総取り」になるのを防ぐため
   3. 注目度に応じて Value を加重平均 → 「関連性の高い情報の合成」
-
-Attention(Q,K,V) = softmax(QKᵀ / √d_k) × V
 ```
+
+$$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$$
 
 この式は「検索クエリ（Q）と各キー（K）の類似度を計算し、それを重みとして情報（V）を合成する」という意味です。
 
@@ -357,25 +357,19 @@ print("注目度（各行の合計 = 1）:\n", attn_weights.detach().numpy().rou
 
 次の図は、Transformer が文章を処理する大まかな流れです。テキストをトークンへ分割し、ベクトルへ変換し、位置情報を加え、Self-Attention で単語同士の関係を学習します。
 
-```
-入力テキスト
-    ↓
-Tokenizer（サブワード分割）
-    ↓
-Embedding（トークン → ベクトル）+ Positional Encoding（位置情報）
-    ↓
-Self-Attention 層 ×N
-  「彼がその本を読んだ」→ 「読んだ」は「彼」と「本」の両方に注目
-    ↓
-Feed-Forward 層
-    ↓
-出力
+```mermaid
+flowchart TB
+    A["入力テキスト"] --> B["Tokenizer（サブワード分割）"]
+    B --> C["Embedding（トークン → ベクトル）\n+ Positional Encoding（位置情報）"]
+    C --> D["Self-Attention 層 ×N\n「読んだ」は「彼」と「本」の両方に注目"]
+    D --> E["Feed-Forward 層"]
+    E --> F["出力"]
 ```
 
 RNN は系列を左から順に処理しますが、Transformer は各トークン間の関係を並列に計算できます。この性質が、大規模な事前学習を可能にしました。
 
 > **情報工学メモ：Self-Attention の計算**  
-> 各トークンから Q（クエリ）・K（キー）・V（バリュー）の 3 つのベクトルを計算します。トークン間の注意の重みは `softmax(QKᵀ / √d_k)` で求め、重みで V を加重平均したものが出力です。`√d_k` はスケールファクタで、内積が大きくなりすぎて softmax が飽和するのを防ぎます。RNN と違い全トークン間を一度に計算できるため、GPU による並列化が可能で大規模学習に適しています。
+> 各トークンから Q（クエリ）・K（キー）・V（バリュー）の 3 つのベクトルを計算します。トークン間の注意の重みは $\text{softmax}(QK^\top / \sqrt{d_k})$ で求め、重みで V を加重平均したものが出力です。$\sqrt{d_k}$ はスケールファクタで、内積が大きくなりすぎて softmax が飽和するのを防ぎます。RNN と違い全トークン間を一度に計算できるため、GPU による並列化が可能で大規模学習に適しています。
 
 ---
 

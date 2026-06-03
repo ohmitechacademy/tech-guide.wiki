@@ -133,14 +133,14 @@ eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjoxfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQss
 
 JWT は、ドットで区切られた3つの部分から成ります。ヘッダーには署名方式、ペイロードにはユーザーIDや有効期限などの情報、署名には改ざん検知のための値が入ります。ペイロードも暗号化されているわけではなく、Base64URLで読める形なので、パスワードや秘密情報を入れてはいけません。
 
-```
-クライアント                  サーバー
-    │── POST /login ─────────→│
-    │←── 200 {token: "..."} ──│  JWT を発行
-    │                          │
-    │── GET /profile ─────────→│
-    │   Authorization: Bearer <token>
-    │←── 200 {user data} ──────│  署名検証で認証
+```mermaid
+sequenceDiagram
+    participant Client as クライアント
+    participant Server as サーバー
+    Client->>Server: POST /login
+    Server-->>Client: 200 {token: "..."} （JWT を発行）
+    Client->>Server: GET /profile<br/>Authorization: Bearer &lt;token&gt;
+    Server-->>Client: 200 {user data} （署名検証で認証）
 ```
 
 この流れでは、ログイン時だけIDとパスワードを送り、その後は `Authorization: Bearer <token>` を付けてリクエストします。サーバーは署名を検証し、トークンが改ざんされていないことと有効期限を確認してから処理します。
@@ -152,13 +152,18 @@ JWT は、ドットで区切られた3つの部分から成ります。ヘッダ
 
 「Google でログイン」のような、他サービスへのアクセス権限を委譲する仕組みです。
 
-```
-ユーザー → アプリ「Google でログイン」クリック
-アプリ → Google「このユーザーのメールを取得してもいいですか？」
-Google → ユーザー「アプリに許可しますか？」
-ユーザー → Google「許可する」
-Google → アプリ「アクセストークンを発行します」
-アプリ → Google API「このトークンでメールを取得」
+```mermaid
+sequenceDiagram
+    participant User as ユーザー
+    participant App as アプリ
+    participant Google as Google
+    participant API as Google API
+    User->>App: 「Google でログイン」クリック
+    App->>Google: このユーザーのメールを取得してもいいですか？
+    Google->>User: アプリに許可しますか？
+    User->>Google: 許可する
+    Google-->>App: アクセストークンを発行します
+    App->>API: このトークンでメールを取得
 ```
 
 OAuth 2.0 の重要な点は、アプリにGoogleのパスワードを渡さないことです。ユーザーはGoogle側で許可を出し、アプリは許可された範囲のアクセストークンだけを受け取ります。これにより、外部サービスの認証情報をアプリが直接預からずに連携できます。

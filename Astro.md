@@ -322,18 +322,15 @@ npm run preview    # ビルド結果をローカルでプレビュー（本番�
 
 Astro では、手元で確認したコードを GitHub に送り、main にマージされたら Cloudflare Pages が自動でビルド・公開します。次の図はその一連の流れです。
 
-```
-① npm run dev     → ローカルで確認（localhost:4321）
-      ↓
-② コードを編集・確認を繰り返す
-      ↓
-③ git commit → git push → Pull Request → main にマージ
-      ↓
-④ Cloudflare Pages が npm run build を自動実行
-      ↓
-⑤ dist/ の中身がサーバーに配置される（＝デプロイ完了）
-      ↓
-⑥ 本番サイトに反映
+```mermaid
+flowchart TB
+    D1["① npm run dev → ローカルで確認（localhost:4321）"]
+    D2["② コードを編集・確認を繰り返す"]
+    D3["③ git commit → git push → Pull Request → main にマージ"]
+    D4["④ Cloudflare Pages が npm run build を自動実行"]
+    D5["⑤ dist/ の中身がサーバーに配置（＝デプロイ完了）"]
+    D6["⑥ 本番サイトに反映"]
+    D1 --> D2 --> D3 --> D4 --> D5 --> D6
 ```
 
 > `npm run build` は手動で実行する必要はありません。main ブランチへのマージをきっかけに Cloudflare Pages が自動で実行します。ローカルで事前にビルドを確認したい場合（エラーの予防など）のみ手動実行します。
